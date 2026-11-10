@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6B4B9CA2-D02F-4B5F-AEA8-A83028D5F158}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GymManager</RootNamespace>
+    <AssemblyName>GymManager</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Baza\PovezavaBaze.cs" />
+    <Compile Include="Baza\UporabnikiBaza.cs" />
+    <Compile Include="Kontrole\MeniGumb.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Modeli\Uporabnik.cs" />
+    <Compile Include="Obrazci\GlavniObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\GlavniObrazec.Designer.cs">
+      <DependentUpon>GlavniObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\PrijavaObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\PrijavaObrazec.Designer.cs">
+      <DependentUpon>PrijavaObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\RazdelekVPripravi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pomocniki\PrijavaPomocnik.cs" />
+    <Compile Include="Pomocniki\Pravice.cs" />
+    <Compile Include="Pomocniki\Seja.cs" />
+    <Compile Include="Kontrole\ZaobljenPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Kontrole\ZeleniGumb.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Obrazci\PreizkusObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\PreizkusObrazec.Designer.cs">
+      <DependentUpon>PreizkusObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pomocniki\Jezik.cs" />
+    <Compile Include="Pomocniki\JezikSlovar.cs" />
+    <Compile Include="Pomocniki\Nastavitve.cs" />
+    <Compile Include="Pomocniki\Sporocilo.cs" />
+    <Compile Include="Pomocniki\Tema.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Obrazci\PreizkusObrazec.resx">
+      <DependentUpon>PreizkusObrazec.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Obrazci\PrijavaObrazec.resx">
+      <DependentUpon>PrijavaObrazec.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
