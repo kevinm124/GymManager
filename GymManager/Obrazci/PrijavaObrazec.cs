@@ -56,7 +56,7 @@ namespace GymManager.Obrazci
         // Če je vse pravilno, prijavi uporabnika in odpre glavno okno.
         private void btnPrijava_Click(object sender, EventArgs e)
         {
-            // IsNullOrWhiteSpace ujame tudi polje, v katerem so samo presledki
+            
             if (string.IsNullOrWhiteSpace(txtEmail.Text) || string.IsNullOrWhiteSpace(txtGeslo.Text)) {
                 Sporocilo.Opozorilo(Jezik.T("Vpišite e-mail in geslo."));
                 return;
