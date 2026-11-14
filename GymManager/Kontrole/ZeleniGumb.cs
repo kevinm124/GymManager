@@ -52,8 +52,11 @@ namespace GymManager.Kontrole
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            // Vogali v barvi starša, da izgleda zaobljeno
-            g.Clear(Parent != null ? Parent.BackColor : Tema.Ozadje);
+            // Vogali: narišemo ozadje starša (deluje tudi, ko je gumb na fotografiji)
+            ButtonRenderer.DrawParentBackground(g, ClientRectangle, this);
+
+            // Ali je starš prosojen (npr. gumb leži na sliki v uvodu)
+            bool naSliki = Parent == null || Parent.BackColor.A < 255;
 
             Color ozadje;
             Color besedilo;
@@ -67,7 +70,12 @@ namespace GymManager.Kontrole
             }
             else if (sekundarni)
             {
-                ozadje = miskaNad ? Tema.Povrsina2 : Parent != null ? Parent.BackColor : Tema.Povrsina;
+                if (miskaNad)
+                    ozadje = Tema.Povrsina2;
+                else if (naSliki)
+                    ozadje = Color.FromArgb(150, Tema.Ozadje); // polprosojno temno
+                else
+                    ozadje = Parent.BackColor;
                 besedilo = Tema.Besedilo;
                 rob = miskaNad ? Tema.Poudarek : Tema.Robovi;
             }

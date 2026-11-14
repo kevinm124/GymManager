@@ -34,6 +34,22 @@ namespace GymManager.Pomocniki
             }
         }
 
+        // Besedilo, ki ga ureja admin (npr. "o_nas_besedilo"), je shranjeno v dveh jezikih:
+        //   "o_nas_besedilo"    -> slovensko
+        //   "o_nas_besedilo_en" -> angleško
+        // Če angleškega ni, vrne slovensko (program nikoli ne pokaže praznega mesta).
+        public static string PreberiBesedilo(string kljuc)
+        {
+            if (Jezik.JeAnglescina)
+            {
+                string anglesko = Preberi(kljuc + "_en", "");
+                if (anglesko != "")
+                    return anglesko;
+            }
+
+            return Preberi(kljuc, "");
+        }
+
         // Shrani vrednost nastavitve v bazo. Če ključ že obstaja, se vrednost prepiše,
         // sicer se doda nova vrstica (INSERT OR REPLACE).
         public static void Shrani(string kljuc, string vrednost)

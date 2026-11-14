@@ -148,8 +148,10 @@ namespace GymManager.Obrazci
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(236)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "PrijavaObrazec";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "GymManager – prijava";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.PrijavaObrazec_FormClosed);
             this.pnlKartica.ResumeLayout(false);

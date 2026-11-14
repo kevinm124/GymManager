@@ -18,28 +18,12 @@ namespace GymManager.Obrazci
             Jezik.JezikSpremenjen += Jezik_JezikSpremenjen;
         }
 
-        // Skrije prijavno okno in odpre glavno. Ko se glavno okno zapre:
-        //   - pri odjavi se prijavno okno spet pokaže,
-        //   - če ga uporabnik zapre z X, se program konča.
-        private void OdpriGlavniObrazec()
+        // Od faze 3 se prijava odpre kot dialog z začetne strani (ShowDialog).
+        // Ko je prijava uspešna, okno zapremo z rezultatom OK,
+        // ZacetniObrazec pa nato odpre glavno okno.
+        private void ZakljuciPrijavo()
         {
-            GlavniObrazec glavni = new GlavniObrazec();
-
-            glavni.FormClosed += (s, e) =>
-            {
-                if (glavni.Odjava)
-                {
-                    Jezik.PrevediKontrole(this); // uporabnik je morda zamenjal jezik
-                    Show();
-                }
-                else
-                {
-                    Close();
-                }
-            };
-
-            Hide();
-            glavni.Show();
+            DialogResult = DialogResult.OK;
         }
 
         private void Jezik_JezikSpremenjen(object sender, EventArgs e)
@@ -53,10 +37,9 @@ namespace GymManager.Obrazci
         }
 
         // Gumb "Prijava": preveri vnos, nato e-mail in geslo v bazi.
-        // Če je vse pravilno, prijavi uporabnika in odpre glavno okno.
+        // Če je vse pravilno, prijavi uporabnika in zapre okno (glavno okno odpre ZacetniObrazec).
         private void btnPrijava_Click(object sender, EventArgs e)
         {
-            
             if (string.IsNullOrWhiteSpace(txtEmail.Text) || string.IsNullOrWhiteSpace(txtGeslo.Text)) {
                 Sporocilo.Opozorilo(Jezik.T("Vpišite e-mail in geslo."));
                 return;
@@ -74,7 +57,7 @@ namespace GymManager.Obrazci
                 else
                 {
                     Seja.Prijavi(uporabnik);
-                    OdpriGlavniObrazec();
+                    ZakljuciPrijavo();
                 }
             }
             catch(Exception ex) {

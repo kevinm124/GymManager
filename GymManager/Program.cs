@@ -29,9 +29,9 @@ namespace GymManager
             Tema.JeTemna = Nastavitve.Preberi("tema", "temna") == "temna";
             Jezik.Trenutni = Nastavitve.Preberi("jezik", "sl");
 
-            // Faza 2: program se začne s prijavo.
-            // V fazi 3 bo prvi zaslon ZacetniObrazec (landing page), prijava pa se odpre z gumbom.
-            Application.Run(new PrijavaObrazec());
+            // Program se začne z začetnim zaslonom za goste (landing page).
+            // Prijava in registracija se odpreta z gumbi na njem.
+            Application.Run(new ZacetniObrazec());
         }
     }
 }

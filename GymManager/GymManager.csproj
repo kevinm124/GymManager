@@ -80,12 +80,27 @@
     <Compile Include="Kontrole\ZeleniGumb.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Obrazci\PreizkusObrazec.cs">
+    <Compile Include="Kontrole\SlikaOzadjePanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Baza\ClanarineBaza.cs" />
+    <Compile Include="Baza\VadbeBaza.cs" />
+    <Compile Include="Modeli\TerminVadbe.cs" />
+    <Compile Include="Modeli\VrstaClanarine.cs" />
+    <Compile Include="Obrazci\RegistracijaObrazec.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Obrazci\PreizkusObrazec.Designer.cs">
-      <DependentUpon>PreizkusObrazec.cs</DependentUpon>
+    <Compile Include="Obrazci\RegistracijaObrazec.Designer.cs">
+      <DependentUpon>RegistracijaObrazec.cs</DependentUpon>
     </Compile>
+    <Compile Include="Obrazci\ZacetniObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ZacetniObrazec.Designer.cs">
+      <DependentUpon>ZacetniObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pomocniki\Oblika.cs" />
+    <Compile Include="Pomocniki\SlikePomocnik.cs" />
     <Compile Include="Pomocniki\Jezik.cs" />
     <Compile Include="Pomocniki\JezikSlovar.cs" />
     <Compile Include="Pomocniki\Nastavitve.cs" />
@@ -97,10 +112,25 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <!-- Slike za začetno stran se ob prevajanju kopirajo v bin\Debug\Slike\Zacetna -->
   <ItemGroup>
-    <EmbeddedResource Include="Obrazci\PreizkusObrazec.resx">
-      <DependentUpon>PreizkusObrazec.cs</DependentUpon>
-    </EmbeddedResource>
+    <Content Include="Slike\Zacetna\uvod.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Slike\Zacetna\ponudba1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Slike\Zacetna\ponudba2.jfif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Slike\Zacetna\ponudba3.jfif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Slike\Zacetna\ponudba4.jfif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Obrazci\PrijavaObrazec.resx">
       <DependentUpon>PrijavaObrazec.cs</DependentUpon>
     </EmbeddedResource>

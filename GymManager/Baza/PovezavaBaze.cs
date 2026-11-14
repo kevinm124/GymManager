@@ -232,7 +232,44 @@ namespace GymManager.Baza
                 { "min_dni_zamrznitve", "7" },
                 { "max_dni_zamrznitve", "30" },
                 { "vrata_streznika", "5000" },
-                { "veljavnost_zetona_sekund", "120" }
+                { "veljavnost_zetona_sekund", "120" },
+
+                // ===== Besedila na začetni strani (ureja jih admin v nastavitvah) =====
+                // Ključ s končnico "_en" je angleška različica (glej Nastavitve.PreberiBesedilo)
+                { "slogan_en", "Become the best version of yourself." },
+                { "delovni_cas_en", "Mon–Fri 6:00–22:00, Sat–Sun 8:00–20:00" },
+                { "uvod_nadnaslov", "FITNES  ·  SKUPINSKE VADBE  ·  OSEBNI TRENER" },
+                { "uvod_nadnaslov_en", "GYM  ·  GROUP CLASSES  ·  PERSONAL TRAINING" },
+                { "uvod_opis", "Sodobno opremljen fitnes v središču mesta, vadbe za vse ravni in trenerji, ki te pripeljejo do cilja." },
+                { "uvod_opis_en", "A modern gym in the city centre, classes for every level and trainers who get you to your goal." },
+                { "o_nas_besedilo", "Smo fitnes, kjer se počutiš dobrodošlo, ne glede na to, ali začenjaš ali treniraš že leta. Na več kot 600 m² te čakajo najsodobnejše naprave, proste uteži, prostor za funkcionalno vadbo in savna. Naši trenerji ti pomagajo sestaviti program, ki ga boš z veseljem izvajal." },
+                { "o_nas_besedilo_en", "We are a gym where you feel welcome, whether you are just starting or have been training for years. Over 600 m² of modern machines, free weights, a functional training area and a sauna are waiting for you. Our trainers will help you build a programme you will enjoy." },
+                { "stat1_stevilka", "500+" },
+                { "stat1_opis", "zadovoljnih članov" },
+                { "stat1_opis_en", "happy members" },
+                { "stat2_stevilka", "25+" },
+                { "stat2_opis", "skupinskih vadb na teden" },
+                { "stat2_opis_en", "group classes per week" },
+                { "stat3_stevilka", "7 dni" },
+                { "stat3_stevilka_en", "7 days" },
+                { "stat3_opis", "v tednu odprto" },
+                { "stat3_opis_en", "a week open" },
+                { "ponudba1_naslov", "Fitnes" },
+                { "ponudba1_naslov_en", "Gym floor" },
+                { "ponudba1_opis", "Več kot 600 m² prostora z najsodobnejšimi napravami in prostimi utežmi." },
+                { "ponudba1_opis_en", "Over 600 m² with the latest machines and free weights." },
+                { "ponudba2_naslov", "Skupinske vadbe" },
+                { "ponudba2_naslov_en", "Group classes" },
+                { "ponudba2_opis", "HIIT, joga, pilates, spinning in funkcionalna vadba pod vodstvom trenerjev." },
+                { "ponudba2_opis_en", "HIIT, yoga, pilates, spinning and functional training led by our trainers." },
+                { "ponudba3_naslov", "Osebni trener" },
+                { "ponudba3_naslov_en", "Personal trainer" },
+                { "ponudba3_opis", "Individualen program vadbe in prehrane, prilagojen tvojim ciljem." },
+                { "ponudba3_opis_en", "An individual training and nutrition plan tailored to your goals." },
+                { "ponudba4_naslov", "Savna" },
+                { "ponudba4_naslov_en", "Sauna" },
+                { "ponudba4_opis", "Finska savna in prostor za sprostitev po napornem treningu." },
+                { "ponudba4_opis_en", "A Finnish sauna and a relaxation area after a hard workout." }
             };
 
             string sql = "INSERT OR IGNORE INTO nastavitve (kljuc, vrednost) VALUES (@kljuc, @vrednost)";
