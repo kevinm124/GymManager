@@ -44,13 +44,14 @@ namespace GymManager.Pomocniki
         }
 
         // Možnosti za izbiro statusa v filtrih: prikazano besedilo -> vrednost v bazi
-        public static readonly string[] FiltriStatusov = { "Vsi statusi", "Aktivna", "Čaka na plačilo", "Zamrznjena", "Potekla", "Preklicana" };
+        public static readonly string[] FiltriStatusov = { "Vsi statusi", "Aktivna", "Prihodnja", "Čaka na plačilo", "Zamrznjena", "Potekla", "Preklicana" };
 
         public static string StatusIzFiltra(string filter)
         {
             switch (filter)
             {
                 case "Aktivna": return "aktivna";
+                case "Prihodnja": return "prihodnja"; // ni pravi status v bazi, glej ClanarineBaza.PreberiClanarine
                 case "Čaka na plačilo": return "caka_placilo";
                 case "Zamrznjena": return "zamrznjena";
                 case "Potekla": return "potekla";

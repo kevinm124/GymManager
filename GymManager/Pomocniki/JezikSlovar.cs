@@ -145,7 +145,9 @@ namespace GymManager.Pomocniki
             { "Gesli se ne ujemata.", "The passwords do not match." },
             { "Izberite članarino.", "Please choose a membership." },
             { "Uporabnik s tem e-mailom že obstaja. Prijavite se.", "A user with this e-mail already exists. Please sign in." },
-            { "Registracija je uspela! Članarino plačaš na recepciji, nato bo aktivna.", "Registration successful! Pay for your membership at the reception and it will become active." },
+            { "Registracija je uspela!\n\nIzbrana članarina ({0}, {1}) čaka na plačilo. Plačaš jo ob prvem obisku na recepciji z gotovino ali kartico. Članarina začne veljati na dan plačila.", "Registration successful!\n\nYour membership ({0}, {1}) is awaiting payment. Pay at the reception on your first visit, by cash or card. The membership starts on the day of payment." },
+            { "Kako poteka?", "How does it work?" },
+            { "1. Ustvariš račun in izbereš članarino.\r\n2. Plačaš jo ob prvem obisku na recepciji (gotovina ali kartica).\r\n3. Članarina začne veljati na dan plačila.", "1. Create an account and choose a membership.\r\n2. Pay at the reception on your first visit (cash or card).\r\n3. The membership starts on the day of payment." },
             { "Napaka pri registraciji:", "Error during registration:" },
 
             // ===== Faza 4: splošno =====
@@ -204,7 +206,8 @@ namespace GymManager.Pomocniki
             { "Potrdi plačilo", "Confirm payment" },
             { "Način:", "Method:" },
             { "Prekliči članarino", "Cancel membership" },
-            { "Člani, ki so se registrirali na začetni strani in še niso plačali. Ko prejmete plačilo, ga potrdite in članarina postane aktivna.", "Members who signed up on the home page and have not paid yet. Confirm the payment when you receive it and the membership becomes active." },
+            { "Spletne registracije", "Online sign-ups" },
+            { "Gostje, ki so se registrirali na začetni strani in izbrali članarino. Ko član pride in plača, izberi način plačila in klikni Potrdi plačilo.", "Guests who signed up on the home page and chose a membership. When the member comes in and pays, choose the payment method and click Confirm payment." },
             { "Registriran", "Signed up" },
             { "Ni čakajočih plačil.", "No pending payments." },
             { "Čakajočih plačil: {0}", "Pending payments: {0}" },
@@ -240,7 +243,31 @@ namespace GymManager.Pomocniki
             { "Priporočena (označena na začetni strani)", "Recommended (highlighted on the home page)" },
             { "Aktivna (v prodaji in na ceniku)", "Active (on sale and on the price list)" },
             { "Cena mora biti večja od 0.", "The price must be greater than 0." },
-            { "Priporočena vrsta mora biti aktivna.", "The recommended type must be active." }
+            { "Priporočena vrsta mora biti aktivna.", "The recommended type must be active." },
+
+            // ===== Faza 4: pravila podaljšanja in opomniki =====
+            { "Prihodnja", "Upcoming" },
+            { "Prihodnja (od {0})", "Upcoming (from {0})" },
+            { "Poteče danes", "Expires today" },
+            { "Poteče jutri", "Expires tomorrow" },
+            { "Poteče čez {0} dni", "Expires in {0} days" },
+            { "Član ima članarino, ki še čaka na plačilo. Potrdite ali prekličite jo v razdelku \"Spletne registracije\".", "The member has a membership awaiting payment. Confirm or cancel it under \"Online sign-ups\"." },
+
+            // ===== Moja članarina (član) =====
+            { "Trenutna članarina", "Current membership" },
+            { "Članarina čaka na plačilo", "Membership awaiting payment" },
+            { "Zgodovina članarin", "Membership history" },
+            { "Nimaš veljavne članarine", "You have no valid membership" },
+            { "Ko plačaš na recepciji, bo tukaj prikazana tvoja članarina.", "Once you pay at the reception, your membership will be shown here." },
+            { "Članarino lahko kupiš na recepciji.", "You can buy a membership at the reception." },
+            { "Velja od {0} do {1}", "Valid from {0} to {1}" },
+            { "Še {0} dni", "{0} days left" },
+            { "Kupljeno podaljšanje: {0}, od {1} do {2}", "Extension bought: {0}, from {1} to {2}" },
+            { "{0} – {1}. Plačaš jo ob prvem obisku na recepciji z gotovino ali kartico. Članarina začne veljati na dan plačila.", "{0} – {1}. Pay at the reception on your first visit, by cash or card. The membership starts on the day of payment." },
+            { "Član že ima kupljeno podaljšanje, ki začne veljati {0}. Naenkrat je mogoče kupiti samo eno podaljšanje.", "The member already has an extension starting on {0}. Only one extension can be bought at a time." },
+            { "Član že ima veljavno članarino do {0}. Podaljšanje je mogoče od {1} naprej.", "The member already has a valid membership until {0}. It can be extended from {1} on." },
+            { "{0}: tvoja članarina velja do {1}. Podaljšaš jo lahko na recepciji.", "{0}: your membership is valid until {1}. You can extend it at the reception." },
+            { "Trajanje članarine mora biti pozitivno število dni.", "The membership duration must be a positive number of days." }
         };
     }
 }

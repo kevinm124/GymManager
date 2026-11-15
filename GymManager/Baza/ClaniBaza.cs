@@ -24,17 +24,24 @@ namespace GymManager.Baza
         {
             List<ClanPregled> clani = new List<ClanPregled>();
 
-            // Za vsakega člana poiščemo "trenutno" članarino: najprej aktivno, nato zamrznjeno,
-            // nato čakajočo, sicer zadnjo. Podpoizvedba z ORDER BY ... LIMIT 1 vrne njen id.
+            // Za vsakega člana poiščemo "trenutno" članarino: najprej tisto, ki velja ZDAJ,
+            // nato zamrznjeno, nato kupljeno vnaprej, nato čakajočo, sicer zadnjo.
+            // Podpoizvedba z ORDER BY ... LIMIT 1 vrne njen id.
+            // "pokrit_do" = do kdaj je član pokrit skupaj s podaljšanji (zadnji datum_do veljavnih članarin).
             string sql = @"
                 SELECT u.id, u.ime, u.priimek, u.email, u.telefon, u.pot_slike, u.aktiven,
-                       v.naziv AS vrsta, c.datum_do, c.status
+                       v.naziv AS vrsta, c.datum_od, c.datum_do, c.status,
+                       (SELECT MAX(c3.datum_do) FROM clanarine c3
+                        WHERE c3.clan_id = u.id AND c3.status IN ('aktivna', 'zamrznjena')) AS pokrit_do
                 FROM uporabniki u
                 LEFT JOIN clanarine c ON c.id = (
                     SELECT c2.id FROM clanarine c2
                     WHERE c2.clan_id = u.id AND c2.status <> 'preklicana'
-                    ORDER BY CASE c2.status WHEN 'aktivna' THEN 0 WHEN 'zamrznjena' THEN 1
-                                            WHEN 'caka_placilo' THEN 2 ELSE 3 END,
+                    ORDER BY CASE WHEN c2.status = 'aktivna' AND c2.datum_od <= @danes THEN 0
+                                  WHEN c2.status = 'zamrznjena' THEN 1
+                                  WHEN c2.status = 'aktivna' THEN 2
+                                  WHEN c2.status = 'caka_placilo' THEN 3
+                                  ELSE 4 END,
                              c2.datum_do DESC, c2.id DESC
                     LIMIT 1)
                 LEFT JOIN vrste_clanarin v ON v.id = c.vrsta_id
@@ -70,6 +77,7 @@ namespace GymManager.Baza
                     ukaz.Parameters.AddWithValue("@iskanje", besedilo);
                     // % pomeni "karkoli": "%ana%" najde Ana, Tatjana, ana@gym.si ...
                     ukaz.Parameters.AddWithValue("@vzorec", "%" + besedilo + "%");
+                    ukaz.Parameters.AddWithValue("@danes", Oblika.ZaBazo(DateTime.Today));
 
                     using (var bralec = ukaz.ExecuteReader())
                     {
@@ -86,7 +94,13 @@ namespace GymManager.Baza
 
                             if (bralec["vrsta"] != DBNull.Value)
                                 c.VrstaClanarine = bralec["vrsta"].ToString();
-                            if (bralec["datum_do"] != DBNull.Value)
+                            if (bralec["datum_od"] != DBNull.Value)
+                                c.VeljaOd = Oblika.IzBaze(bralec["datum_od"].ToString());
+
+                            // Velja do: skupaj s podaljšanji (če ima veljavno članarino), sicer datum trenutne
+                            if (bralec["pokrit_do"] != DBNull.Value)
+                                c.VeljaDo = Oblika.IzBaze(bralec["pokrit_do"].ToString());
+                            else if (bralec["datum_do"] != DBNull.Value)
                                 c.VeljaDo = Oblika.IzBaze(bralec["datum_do"].ToString());
                             if (bralec["status"] != DBNull.Value)
                                 c.StatusClanarine = bralec["status"].ToString();

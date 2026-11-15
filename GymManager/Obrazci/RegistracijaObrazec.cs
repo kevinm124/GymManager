@@ -172,7 +172,8 @@ namespace GymManager.Obrazci
                 // Preberemo ga nazaj iz baze, da dobimo id in vse ostale podatke
                 NovClan = UporabnikiBaza.PoisciPoEmailu(clan.Email);
 
-                Sporocilo.Info(Jezik.T("Registracija je uspela! Članarino plačaš na recepciji, nato bo aktivna."));
+                Sporocilo.Info(Jezik.T("Registracija je uspela!\n\nIzbrana članarina ({0}, {1}) čaka na plačilo. Plačaš jo ob prvem obisku na recepciji z gotovino ali kartico. Članarina začne veljati na dan plačila.",
+                    Jezik.T(vrsta.Naziv), Oblika.Cena(vrsta.Cena)));
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex)

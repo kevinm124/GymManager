@@ -119,11 +119,17 @@ namespace GymManager.Baza
             JOIN uporabniki u ON u.id = c.clan_id
             JOIN vrste_clanarin v ON v.id = c.vrsta_id";
 
-        // Seznam članarin z iskanjem po članu in filtrom po statusu ("" = vsi statusi)
+        // Seznam članarin z iskanjem po članu in filtrom po statusu ("" = vsi statusi).
+        // "aktivna" in "prihodnja" sta v bazi isti status ('aktivna'), razlikujeta se po datumu začetka:
+        //   aktivna   = se je že začela (datum_od <= danes)
+        //   prihodnja = kupljeno podaljšanje, ki se še ni začelo (datum_od > danes)
         public static List<Clanarina> PreberiClanarine(string iskanje, string status)
         {
             string sql = SelectClanarine + @"
-                WHERE (@status = '' OR c.status = @status)
+                WHERE (@status = ''
+                       OR (@status = 'aktivna' AND c.status = 'aktivna' AND c.datum_od <= @danes)
+                       OR (@status = 'prihodnja' AND c.status = 'aktivna' AND c.datum_od > @danes)
+                       OR (@status NOT IN ('aktivna', 'prihodnja') AND c.status = @status))
                   AND (@iskanje = '' OR (u.ime || ' ' || u.priimek) LIKE @vzorec OR u.email LIKE @vzorec)
                 ORDER BY c.id DESC";
 
@@ -134,8 +140,25 @@ namespace GymManager.Baza
                 {
                     string besedilo = iskanje == null ? "" : iskanje.Trim();
                     ukaz.Parameters.AddWithValue("@status", status ?? "");
+                    ukaz.Parameters.AddWithValue("@danes", Oblika.ZaBazo(DateTime.Today));
                     ukaz.Parameters.AddWithValue("@iskanje", besedilo);
                     ukaz.Parameters.AddWithValue("@vzorec", "%" + besedilo + "%");
+                    return PreberiSeznam(ukaz);
+                }
+            }
+        }
+
+        // Vse članarine enega člana (za razdelek "Moja članarina"), najnovejša najprej
+        public static List<Clanarina> PreberiClanarineClana(int clanId)
+        {
+            string sql = SelectClanarine + " WHERE c.clan_id = @id ORDER BY c.id DESC";
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", clanId);
                     return PreberiSeznam(ukaz);
                 }
             }
@@ -212,6 +235,60 @@ namespace GymManager.Baza
             }
         }
 
+        // Ali sme receptor članu zdaj prodati članarino?
+        // Vrne null, če sme, sicer besedilo napake (za MessageBox). Pravila:
+        //   1. Član nima neporavnane registracije (članarina "caka_placilo").
+        //   2. Član nima že kupljenega podaljšanja (aktivna članarina, ki se še ni začela).
+        //   3. Če ima veljavno članarino, je podaljšanje mogoče šele v zadnjih 7 dneh pred iztekom.
+        public static string PreveriProdajo(int clanId)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                return PreveriProdajo(povezava, null, clanId);
+            }
+        }
+
+        private static string PreveriProdajo(SQLiteConnection povezava, SQLiteTransaction transakcija, int clanId)
+        {
+            // 1. Neporavnana registracija
+            string sqlCaka = "SELECT COUNT(*) FROM clanarine WHERE clan_id = @id AND status = 'caka_placilo'";
+            using (var ukaz = new SQLiteCommand(sqlCaka, povezava, transakcija))
+            {
+                ukaz.Parameters.AddWithValue("@id", clanId);
+                if (Convert.ToInt32(ukaz.ExecuteScalar()) > 0)
+                    return Jezik.T("Član ima članarino, ki še čaka na plačilo. Potrdite ali prekličite jo v razdelku \"Spletne registracije\".");
+            }
+
+            // 2. Že kupljeno podaljšanje (aktivna, ki se začne v prihodnosti)
+            string sqlPrihodnja = @"SELECT MIN(datum_od) FROM clanarine
+                                    WHERE clan_id = @id AND status = 'aktivna' AND datum_od > @danes";
+            using (var ukaz = new SQLiteCommand(sqlPrihodnja, povezava, transakcija))
+            {
+                ukaz.Parameters.AddWithValue("@id", clanId);
+                ukaz.Parameters.AddWithValue("@danes", Oblika.ZaBazo(DateTime.Today));
+                object rezultat = ukaz.ExecuteScalar();
+                if (rezultat != null && rezultat != DBNull.Value)
+                {
+                    DateTime zacetek = Oblika.IzBaze(rezultat.ToString());
+                    return Jezik.T("Član že ima kupljeno podaljšanje, ki začne veljati {0}. Naenkrat je mogoče kupiti samo eno podaljšanje.",
+                        Oblika.Datum(zacetek));
+                }
+            }
+
+            // 3. Veljavna članarina: podaljšanje šele v zadnjih 7 dneh
+            DateTime? konec = KonecVeljavneClanarine(povezava, transakcija, clanId);
+            if (konec.HasValue && konec.Value >= DateTime.Today)
+            {
+                DateTime mogoceOd = ClanarinePravila.PodaljsanjeMogoceOd(konec.Value);
+                if (DateTime.Today < mogoceOd)
+                    return Jezik.T("Član že ima veljavno članarino do {0}. Podaljšanje je mogoče od {1} naprej.",
+                        Oblika.Datum(konec.Value), Oblika.Datum(mogoceOd));
+            }
+
+            return null;
+        }
+
         // Receptor proda (ali podaljša) članarino in takoj prejme plačilo.
         // V eni transakciji: nova članarina (aktivna) + zapis plačila.
         // Vrne obdobje, da ga lahko pokažemo v sporočilu.
@@ -223,6 +300,11 @@ namespace GymManager.Baza
                 povezava.Open();
                 using (var transakcija = povezava.BeginTransaction())
                 {
+                    // Pravila preverimo še enkrat tik pred zapisom (tudi če jih je okno že preverilo)
+                    string napaka = PreveriProdajo(povezava, transakcija, clanId);
+                    if (napaka != null)
+                        throw new InvalidOperationException(napaka);
+
                     DateTime? konec = KonecVeljavneClanarine(povezava, transakcija, clanId);
                     datumOd = ClanarinePravila.IzracunajZacetek(konec);
                     datumDo = ClanarinePravila.IzracunajKonec(datumOd, vrsta.TrajanjeDni);

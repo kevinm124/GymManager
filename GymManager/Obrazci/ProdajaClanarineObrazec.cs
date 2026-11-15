@@ -44,6 +44,27 @@ namespace GymManager.Obrazci
                 ? Tema.Poudarek : Tema.BesediloSekundarno;
         }
 
+        // Preveri pravila prodaje, preden okno sploh odpremo.
+        // Če prodaja ni dovoljena, pokaže razlog in vrne false.
+        public static bool LahkoProdamo(int clanId)
+        {
+            try
+            {
+                string napaka = ClanarineBaza.PreveriProdajo(clanId);
+                if (napaka != null)
+                {
+                    Sporocilo.Opozorilo(napaka);
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Sporocilo.Napaka(Jezik.T("Napaka pri branju iz baze:") + "\n" + ex.Message);
+                return false;
+            }
+        }
+
         private void PrikaziClana()
         {
             lblClanIme.Text = clan.PolnoIme;
@@ -96,6 +117,11 @@ namespace GymManager.Obrazci
 
                 Sporocilo.Info(Jezik.T("Članarina je prodana. Velja od {0} do {1}.", Oblika.Datum(od), Oblika.Datum(@do)));
                 DialogResult = DialogResult.OK;
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Kršeno poslovno pravilo (npr. član ima že kupljeno podaljšanje)
+                Sporocilo.Opozorilo(ex.Message);
             }
             catch (Exception ex)
             {

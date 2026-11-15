@@ -35,6 +35,8 @@ namespace GymManager.Obrazci
             this.btnZavihekNov = new GymManager.Kontrole.ZeleniGumb();
             this.btnZavihekRacun = new GymManager.Kontrole.ZeleniGumb();
             this.pnlNovClan = new System.Windows.Forms.Panel();
+            this.pnlKakoPoteka = new GymManager.Kontrole.ZaobljenPanel();
+            this.lblKakoNaslov = new System.Windows.Forms.Label();
             this.lblOpomba = new System.Windows.Forms.Label();
             this.btnRegistracija = new GymManager.Kontrole.ZeleniGumb();
             this.lblSlikaOpis = new System.Windows.Forms.Label();
@@ -143,7 +145,7 @@ namespace GymManager.Obrazci
             //
             // pnlNovClan
             //
-            this.pnlNovClan.Controls.Add(this.lblOpomba);
+            this.pnlNovClan.Controls.Add(this.pnlKakoPoteka);
             this.pnlNovClan.Controls.Add(this.btnRegistracija);
             this.pnlNovClan.Controls.Add(this.lblSlikaOpis);
             this.pnlNovClan.Controls.Add(this.btnIzberiSliko);
@@ -168,19 +170,42 @@ namespace GymManager.Obrazci
             this.pnlNovClan.Controls.Add(this.lblIme);
             this.pnlNovClan.Location = new System.Drawing.Point(32, 190);
             this.pnlNovClan.Name = "pnlNovClan";
-            this.pnlNovClan.Size = new System.Drawing.Size(536, 540);
+            this.pnlNovClan.Size = new System.Drawing.Size(536, 610);
             this.pnlNovClan.TabIndex = 3;
+            //
+            // pnlKakoPoteka
+            //
+            this.pnlKakoPoteka.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(24)))));
+            this.pnlKakoPoteka.Controls.Add(this.lblOpomba);
+            this.pnlKakoPoteka.Controls.Add(this.lblKakoNaslov);
+            this.pnlKakoPoteka.Location = new System.Drawing.Point(0, 492);
+            this.pnlKakoPoteka.Name = "pnlKakoPoteka";
+            this.pnlKakoPoteka.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlKakoPoteka.Polmer = 14;
+            this.pnlKakoPoteka.Size = new System.Drawing.Size(536, 112);
+            this.pnlKakoPoteka.TabIndex = 22;
+            //
+            // lblKakoNaslov
+            //
+            this.lblKakoNaslov.AutoSize = true;
+            this.lblKakoNaslov.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.lblKakoNaslov.Location = new System.Drawing.Point(16, 12);
+            this.lblKakoNaslov.Name = "lblKakoNaslov";
+            this.lblKakoNaslov.Size = new System.Drawing.Size(96, 19);
+            this.lblKakoNaslov.TabIndex = 0;
+            this.lblKakoNaslov.Tag = "poudarek";
+            this.lblKakoNaslov.Text = "Kako poteka?";
             //
             // lblOpomba
             //
             this.lblOpomba.AutoSize = true;
-            this.lblOpomba.Location = new System.Drawing.Point(0, 492);
-            this.lblOpomba.MaximumSize = new System.Drawing.Size(536, 0);
+            this.lblOpomba.Location = new System.Drawing.Point(16, 36);
+            this.lblOpomba.MaximumSize = new System.Drawing.Size(500, 0);
             this.lblOpomba.Name = "lblOpomba";
-            this.lblOpomba.Size = new System.Drawing.Size(336, 19);
-            this.lblOpomba.TabIndex = 22;
+            this.lblOpomba.Size = new System.Drawing.Size(480, 57);
+            this.lblOpomba.TabIndex = 1;
             this.lblOpomba.Tag = "sekundarno";
-            this.lblOpomba.Text = "Članarina bo aktivna, ko jo plačaš na recepciji.";
+            this.lblOpomba.Text = "1. Ustvariš račun in izbereš članarino.\r\n2. Plačaš jo ob prvem obisku na recepciji (gotovina ali kartica).\r\n3. Članarina začne veljati na dan plačila.";
             //
             // btnRegistracija
             //
@@ -401,7 +426,7 @@ namespace GymManager.Obrazci
             this.pnlZeImamRacun.Controls.Add(this.lblRacunNaslov);
             this.pnlZeImamRacun.Location = new System.Drawing.Point(32, 190);
             this.pnlZeImamRacun.Name = "pnlZeImamRacun";
-            this.pnlZeImamRacun.Size = new System.Drawing.Size(536, 540);
+            this.pnlZeImamRacun.Size = new System.Drawing.Size(536, 610);
             this.pnlZeImamRacun.TabIndex = 4;
             this.pnlZeImamRacun.Visible = false;
             //
@@ -449,7 +474,7 @@ namespace GymManager.Obrazci
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(15)))), ((int)(((byte)(14)))));
-            this.ClientSize = new System.Drawing.Size(600, 750);
+            this.ClientSize = new System.Drawing.Size(600, 818);
             this.Controls.Add(this.pnlZeImamRacun);
             this.Controls.Add(this.pnlNovClan);
             this.Controls.Add(this.btnZavihekRacun);
@@ -507,6 +532,8 @@ namespace GymManager.Obrazci
         private GymManager.Kontrole.ZeleniGumb btnIzberiSliko;
         private System.Windows.Forms.Label lblSlikaOpis;
         private GymManager.Kontrole.ZeleniGumb btnRegistracija;
+        private GymManager.Kontrole.ZaobljenPanel pnlKakoPoteka;
+        private System.Windows.Forms.Label lblKakoNaslov;
         private System.Windows.Forms.Label lblOpomba;
         private System.Windows.Forms.Panel pnlZeImamRacun;
         private System.Windows.Forms.Label lblRacunNaslov;

@@ -134,7 +134,7 @@ namespace GymManager.Obrazci
             this.lblOpis.Size = new System.Drawing.Size(480, 38);
             this.lblOpis.TabIndex = 0;
             this.lblOpis.Tag = "sekundarno";
-            this.lblOpis.Text = "Člani, ki so se registrirali na začetni strani in še niso plačali. Ko prejmete plačilo, ga potrdite in članarina postane aktivna.";
+            this.lblOpis.Text = "Gostje, ki so se registrirali na začetni strani in izbrali članarino. Ko član pride in plača, izberi način plačila in klikni Potrdi plačilo.";
             //
             // pnlKartica
             //

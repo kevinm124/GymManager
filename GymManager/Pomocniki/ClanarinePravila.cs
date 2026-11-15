@@ -50,5 +50,49 @@ namespace GymManager.Pomocniki
 
             return datumDo;
         }
+
+        // ===== Pravila za podaljšanje in opomnike =====
+
+        // Članarino je mogoče podaljšati šele v zadnjih 7 dneh pred iztekom
+        public const int DniZaPodaljsanje = 7;
+
+        // Član in receptor dobita opozorilo 3 dni pred iztekom
+        public const int DniOpomnika = 3;
+
+        // Od katerega dne naprej je mogoče podaljšati članarino, ki velja do "konec"
+        public static DateTime PodaljsanjeMogoceOd(DateTime konec)
+        {
+            return konec.AddDays(-DniZaPodaljsanje);
+        }
+
+        // Koliko dni še velja članarina (0 = poteče danes)
+        public static int PreostaliDnevi(DateTime konec)
+        {
+            return (konec.Date - DateTime.Today).Days;
+        }
+
+        // Ali je članarina tik pred iztekom (med 0 in 3 dni)?
+        public static bool KmaluPotece(DateTime konec)
+        {
+            int dni = PreostaliDnevi(konec);
+            return dni >= 0 && dni <= DniOpomnika;
+        }
+
+        // "Poteče danes" / "Poteče jutri" / "Poteče čez 3 dni"
+        public static string BesediloIzteka(DateTime konec)
+        {
+            int dni = PreostaliDnevi(konec);
+            if (dni == 0)
+                return Jezik.T("Poteče danes");
+            if (dni == 1)
+                return Jezik.T("Poteče jutri");
+            return Jezik.T("Poteče čez {0} dni", dni);
+        }
+
+        // Aktivna članarina, ki se še ni začela (kupljeno podaljšanje), je "prihodnja"
+        public static bool JePrihodnja(string status, DateTime? datumOd)
+        {
+            return status == "aktivna" && datumOd.HasValue && datumOd.Value.Date > DateTime.Today;
+        }
     }
 }

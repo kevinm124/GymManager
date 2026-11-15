@@ -73,8 +73,19 @@ namespace GymManager.Obrazci
                 return;
 
             string status = e.Value as string;
-            e.Value = StatusPomocnik.ImeStatusa(status);
-            e.CellStyle.ForeColor = StatusPomocnik.BarvaStatusa(status);
+            Clanarina c = dgvClanarine.Rows[e.RowIndex].Tag as Clanarina;
+
+            if (c != null && ClanarinePravila.JePrihodnja(status, c.DatumOd))
+            {
+                // Kupljeno podaljšanje, ki se še ni začelo
+                e.Value = Jezik.T("Prihodnja");
+                e.CellStyle.ForeColor = Tema.BesediloSekundarno;
+            }
+            else
+            {
+                e.Value = StatusPomocnik.ImeStatusa(status);
+                e.CellStyle.ForeColor = StatusPomocnik.BarvaStatusa(status);
+            }
             e.CellStyle.SelectionForeColor = Tema.BesediloNaPoudarku;
             e.FormattingApplied = true;
         }
@@ -97,6 +108,9 @@ namespace GymManager.Obrazci
                 Sporocilo.Opozorilo(Jezik.T("Najprej izberite članarino v tabeli."));
                 return;
             }
+
+            if (!ProdajaClanarineObrazec.LahkoProdamo(izbrana.ClanId))
+                return;
 
             using (ProdajaClanarineObrazec obrazec = new ProdajaClanarineObrazec(izbrana.ClanId))
             {

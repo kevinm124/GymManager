@@ -104,6 +104,19 @@ namespace GymManager.Obrazci
                 e.Value = Jezik.T("Račun neaktiven");
                 e.CellStyle.ForeColor = Tema.BesediloSekundarno;
             }
+            else if (clan != null && ClanarinePravila.JePrihodnja(status, clan.VeljaOd))
+            {
+                // Kupljena vnaprej, a se še ni začela
+                e.Value = Jezik.T("Prihodnja (od {0})", Oblika.Datum(clan.VeljaOd.Value));
+                e.CellStyle.ForeColor = Tema.BesediloSekundarno;
+            }
+            else if (clan != null && status == "aktivna" && clan.VeljaDo.HasValue
+                     && ClanarinePravila.KmaluPotece(clan.VeljaDo.Value))
+            {
+                // Opozorilo receptorju: članu kmalu poteče (in nima še kupljenega podaljšanja)
+                e.Value = ClanarinePravila.BesediloIzteka(clan.VeljaDo.Value);
+                e.CellStyle.ForeColor = Tema.Opozorilo;
+            }
             else
             {
                 e.Value = StatusPomocnik.ImeStatusa(status);
@@ -176,6 +189,9 @@ namespace GymManager.Obrazci
                 Sporocilo.Opozorilo(Jezik.T("Račun tega člana ni aktiven. Najprej ga aktivirajte."));
                 return;
             }
+
+            if (!ProdajaClanarineObrazec.LahkoProdamo(clan.Id))
+                return;
 
             using (ProdajaClanarineObrazec obrazec = new ProdajaClanarineObrazec(clan.Id))
             {

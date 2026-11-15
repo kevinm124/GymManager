@@ -118,6 +118,12 @@
     <Compile Include="Obrazci\ClanObrazec.Designer.cs">
       <DependentUpon>ClanObrazec.cs</DependentUpon>
     </Compile>
+    <Compile Include="Obrazci\MojaClanarinaUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\MojaClanarinaUC.Designer.cs">
+      <DependentUpon>MojaClanarinaUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Obrazci\ProdajaClanarineObrazec.cs">
       <SubType>Form</SubType>
     </Compile>

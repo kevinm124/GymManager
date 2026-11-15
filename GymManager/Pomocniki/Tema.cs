@@ -12,6 +12,7 @@ namespace GymManager.Pomocniki
     //   Tag = "podnaslov"   -> srednje velika pisava
     //   Tag = "sekundarno"  -> sivo besedilo (opisi, pomožna besedila)
     //   Tag = "poudarek"    -> zeleno besedilo
+    //   Tag = "opozorilo"   -> oranžno besedilo
     // Panelu lahko nastaviš Tag = "povrsina", da dobi barvo površine (npr. stranski meni).
     public static class Tema
     {
@@ -150,6 +151,10 @@ namespace GymManager.Pomocniki
             else if (slog == "poudarek")
             {
                 napis.ForeColor = Poudarek;
+            }
+            else if (slog == "opozorilo")
+            {
+                napis.ForeColor = Opozorilo;
             }
             else
             {

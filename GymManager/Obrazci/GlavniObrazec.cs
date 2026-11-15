@@ -24,7 +24,7 @@ namespace GymManager.Obrazci
             { "nadzorna_plosca", "Nadzorna plošča" },
             { "clani", "Člani" },
             { "clanarine", "Članarine" },
-            { "cakajoca_placila", "Čakajoča plačila" },
+            { "cakajoca_placila", "Spletne registracije" },
             { "obiski", "Evidenca obiskov" },
             { "urnik", "Urnik vadb" },
             { "zaposleni", "Zaposleni" },
@@ -62,9 +62,34 @@ namespace GymManager.Obrazci
 
             // Zaposleni začnejo na nadzorni plošči, član na svojem profilu
             if (Pravice.JeClan(Seja.Vloga))
-                OdpriRazdelek("moj_profil");
+                OdpriRazdelek("moja_clanarina"); // v fazi 7 bo začetna stran "moj_profil"
             else
                 OdpriRazdelek("nadzorna_plosca");
+
+            // Opomnik se pokaže, ko je okno že na zaslonu (dogodek Shown)
+            Shown += GlavniObrazec_Shown;
+        }
+
+        // Član dobi opomnik, če mu članarina poteče v naslednjih 3 dneh.
+        // Če ima že kupljeno podaljšanje, je "konec" datum konca podaljšanja, zato opomnika ni.
+        private void GlavniObrazec_Shown(object sender, EventArgs e)
+        {
+            if (!Pravice.JeClan(Seja.Vloga))
+                return;
+
+            try
+            {
+                DateTime? konec = ClanarineBaza.KonecVeljavneClanarine(Seja.Uporabnik.Id);
+                if (konec.HasValue && ClanarinePravila.KmaluPotece(konec.Value))
+                {
+                    Sporocilo.Opozorilo(Jezik.T("{0}: tvoja članarina velja do {1}. Podaljšaš jo lahko na recepciji.",
+                        ClanarinePravila.BesediloIzteka(konec.Value), Oblika.Datum(konec.Value)));
+                }
+            }
+            catch (Exception ex)
+            {
+                Sporocilo.Napaka(Jezik.T("Napaka pri branju iz baze:") + "\n" + ex.Message);
+            }
         }
 
         // Slovensko ime vloge za prikaz (prevede ga Jezik.T)
@@ -181,6 +206,7 @@ namespace GymManager.Obrazci
                 case "cakajoca_placila": return new CakajocaPlacilaUC();
                 case "zaposleni": return new ZaposleniUC();
                 case "cenik": return new CenikUC();
+                case "moja_clanarina": return new MojaClanarinaUC();
                 default: return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
             }
         }

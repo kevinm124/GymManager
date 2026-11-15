@@ -15,7 +15,8 @@ namespace GymManager.Modeli
         public bool Aktiven { get; set; }
 
         public string VrstaClanarine { get; set; }   // null, če član nima nobene članarine
-        public DateTime? VeljaDo { get; set; }
+        public DateTime? VeljaOd { get; set; }       // začetek trenutne članarine
+        public DateTime? VeljaDo { get; set; }       // do kdaj je pokrit (skupaj s kupljenim podaljšanjem)
         public string StatusClanarine { get; set; }
 
         public string PolnoIme
