@@ -9,6 +9,7 @@ namespace GymManager.Modeli
         public int ClanId { get; set; }
         public string ClanIme { get; set; }
         public string ClanEmail { get; set; }
+        public bool ClanAktiven { get; set; }    // false = račun člana je deaktiviran
         public int VrstaId { get; set; }
         public string VrstaNaziv { get; set; }
         public int TrajanjeDni { get; set; }

@@ -228,7 +228,7 @@ namespace GymManager.Obrazci
 
                 if (UporabnikiBaza.ImaPlacila(clan.Id))
                 {
-                    if (Sporocilo.Vprasaj(Jezik.T("Član {0} ima plačila, zato ga ni mogoče izbrisati. Ali želite njegov račun deaktivirati?", clan.PolnoIme)))
+                    if (Sporocilo.Vprasaj(Jezik.T("Član {0} ima plačila, zato ga ni mogoče izbrisati (plačila in članarine ostanejo shranjeni zaradi evidence).\n\nAli želite njegov račun deaktivirati? Član se ne bo mogel več prijaviti, njegove članarine pa ne bodo več veljale.", clan.PolnoIme)))
                     {
                         UporabnikiBaza.NastaviAktiven(clan.Id, false);
                         NaloziClane();

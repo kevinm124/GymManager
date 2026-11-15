@@ -75,7 +75,13 @@ namespace GymManager.Obrazci
             string status = e.Value as string;
             Clanarina c = dgvClanarine.Rows[e.RowIndex].Tag as Clanarina;
 
-            if (c != null && ClanarinePravila.JePrihodnja(status, c.DatumOd))
+            if (c != null && !c.ClanAktiven && (status == "aktivna" || status == "zamrznjena" || status == "caka_placilo"))
+            {
+                // Član je deaktiviran: članarina ostane zaradi evidence, a ne velja več
+                e.Value = Jezik.T("Račun neaktiven");
+                e.CellStyle.ForeColor = Tema.BesediloSekundarno;
+            }
+            else if (c != null && ClanarinePravila.JePrihodnja(status, c.DatumOd))
             {
                 // Kupljeno podaljšanje, ki se še ni začelo
                 e.Value = Jezik.T("Prihodnja");
@@ -106,6 +112,12 @@ namespace GymManager.Obrazci
             if (izbrana == null)
             {
                 Sporocilo.Opozorilo(Jezik.T("Najprej izberite članarino v tabeli."));
+                return;
+            }
+
+            if (!izbrana.ClanAktiven)
+            {
+                Sporocilo.Opozorilo(Jezik.T("Račun tega člana ni aktiven. Najprej ga aktivirajte."));
                 return;
             }
 

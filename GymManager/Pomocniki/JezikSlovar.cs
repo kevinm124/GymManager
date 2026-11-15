@@ -177,7 +177,7 @@ namespace GymManager.Pomocniki
             { "Najprej izberite člana v tabeli.", "Please select a member in the table first." },
             { "Račun tega člana ni aktiven. Najprej ga aktivirajte.", "This member's account is inactive. Activate it first." },
             { "Ali želite ponovno aktivirati račun člana {0}?", "Do you want to reactivate the account of {0}?" },
-            { "Član {0} ima plačila, zato ga ni mogoče izbrisati. Ali želite njegov račun deaktivirati?", "{0} has payments and cannot be deleted. Do you want to deactivate the account instead?" },
+            { "Član {0} ima plačila, zato ga ni mogoče izbrisati (plačila in članarine ostanejo shranjeni zaradi evidence).\n\nAli želite njegov račun deaktivirati? Član se ne bo mogel več prijaviti, njegove članarine pa ne bodo več veljale.", "{0} has payments and cannot be deleted (payments and memberships are kept for the records).\n\nDo you want to deactivate the account? The member will no longer be able to sign in and their memberships will no longer be valid." },
             { "Ali res želite izbrisati člana {0}? Tega ni mogoče razveljaviti.", "Do you really want to delete {0}? This cannot be undone." },
             { "GymManager – član", "GymManager – member" },
             { "Uredi člana", "Edit member" },

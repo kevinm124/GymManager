@@ -113,7 +113,7 @@ namespace GymManager.Baza
         // Osnova SELECT-a za članarine: članarina + ime člana + vrsta (JOIN)
         private const string SelectClanarine = @"
             SELECT c.id, c.clan_id, c.vrsta_id, c.datum_od, c.datum_do, c.status, c.cena,
-                   u.ime || ' ' || u.priimek AS clan_ime, u.email AS clan_email, u.ustvarjen,
+                   u.ime || ' ' || u.priimek AS clan_ime, u.email AS clan_email, u.ustvarjen, u.aktiven AS clan_aktiven,
                    v.naziv AS vrsta_naziv, v.trajanje_dni
             FROM clanarine c
             JOIN uporabniki u ON u.id = c.clan_id
@@ -127,8 +127,8 @@ namespace GymManager.Baza
         {
             string sql = SelectClanarine + @"
                 WHERE (@status = ''
-                       OR (@status = 'aktivna' AND c.status = 'aktivna' AND c.datum_od <= @danes)
-                       OR (@status = 'prihodnja' AND c.status = 'aktivna' AND c.datum_od > @danes)
+                       OR (@status = 'aktivna' AND c.status = 'aktivna' AND c.datum_od <= @danes AND u.aktiven = 1)
+                       OR (@status = 'prihodnja' AND c.status = 'aktivna' AND c.datum_od > @danes AND u.aktiven = 1)
                        OR (@status NOT IN ('aktivna', 'prihodnja') AND c.status = @status))
                   AND (@iskanje = '' OR (u.ime || ' ' || u.priimek) LIKE @vzorec OR u.email LIKE @vzorec)
                 ORDER BY c.id DESC";
@@ -190,6 +190,7 @@ namespace GymManager.Baza
                     c.ClanId = Convert.ToInt32(bralec["clan_id"]);
                     c.ClanIme = bralec["clan_ime"].ToString();
                     c.ClanEmail = bralec["clan_email"].ToString();
+                    c.ClanAktiven = Convert.ToInt32(bralec["clan_aktiven"]) == 1;
                     c.VrstaId = Convert.ToInt32(bralec["vrsta_id"]);
                     c.VrstaNaziv = bralec["vrsta_naziv"].ToString();
                     c.TrajanjeDni = Convert.ToInt32(bralec["trajanje_dni"]);
