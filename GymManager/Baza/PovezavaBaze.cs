@@ -203,6 +203,7 @@ namespace GymManager.Baza
                 VstaviPrivzeteNastavitve(povezava);
                 VstaviPrivzeteVrsteClanarin(povezava);
                 VstaviPrivzeteUporabnike(povezava);
+                VstaviPrivzeteVrsteVadb(povezava);
             }
         }
 
@@ -305,6 +306,38 @@ namespace GymManager.Baza
             VstaviVrsto(povezava, "Dnevna", 1, 10.0, "Enkraten obisk fitnesa", 0);
             VstaviVrsto(povezava, "Mesečna", 30, 45.0, "Neomejen obisk za 30 dni", 1);
             VstaviVrsto(povezava, "Letna", 365, 420.0, "Neomejen obisk za celo leto", 0);
+        }
+
+        // Ob prvem zagonu vstavi nekaj vrst vadb (naziv, opis, barva v urniku, trajanje v minutah)
+        private static void VstaviPrivzeteVrsteVadb(SQLiteConnection povezava)
+        {
+            using (var ukaz = new SQLiteCommand("SELECT COUNT(*) FROM vrste_vadb", povezava))
+            {
+                if (Convert.ToInt32(ukaz.ExecuteScalar()) > 0)
+                    return;
+            }
+
+            string[,] vrste =
+            {
+                { "Joga", "Raztezanje, dihanje in sprostitev", "#22C55E", "60" },
+                { "HIIT", "Visoko intenzivna intervalna vadba", "#F59E0B", "45" },
+                { "Pilates", "Krepitev globokih mišic in drže", "#3B82F6", "60" },
+                { "Spinning", "Vadba na sobnem kolesu ob glasbi", "#EF4444", "45" },
+                { "Funkcionalna vadba", "Vaje z lastno težo in rekviziti", "#A855F7", "60" }
+            };
+
+            string sql = "INSERT INTO vrste_vadb (naziv, opis, barva, trajanje_min) VALUES (@naziv, @opis, @barva, @trajanje)";
+            for (int i = 0; i < vrste.GetLength(0); i++)
+            {
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@naziv", vrste[i, 0]);
+                    ukaz.Parameters.AddWithValue("@opis", vrste[i, 1]);
+                    ukaz.Parameters.AddWithValue("@barva", vrste[i, 2]);
+                    ukaz.Parameters.AddWithValue("@trajanje", int.Parse(vrste[i, 3]));
+                    ukaz.ExecuteNonQuery();
+                }
+            }
         }
 
         // Ob prvem zagonu ustvari tri testne račune (po enega za vsako vlogo).

@@ -15,5 +15,12 @@ namespace GymManager.Modeli
         public DateTime Konec { get; set; }
         public string Dvorana { get; set; }
         public int Kapaciteta { get; set; }
+        public bool Odpovedan { get; set; }
+        public int Prijavljenih { get; set; }   // število prijav s statusom "prijavljen"
+
+        public bool JePoln
+        {
+            get { return Prijavljenih >= Kapaciteta; }
+        }
     }
 }

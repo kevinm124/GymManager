@@ -118,6 +118,31 @@
     <Compile Include="Obrazci\ClanObrazec.Designer.cs">
       <DependentUpon>ClanObrazec.cs</DependentUpon>
     </Compile>
+    <Compile Include="Modeli\VrstaVadbe.cs" />
+    <Compile Include="Obrazci\TerminObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\TerminObrazec.Designer.cs">
+      <DependentUpon>TerminObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\UrnikUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\UrnikUC.Designer.cs">
+      <DependentUpon>UrnikUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\VrstaVadbeObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\VrstaVadbeObrazec.Designer.cs">
+      <DependentUpon>VrstaVadbeObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\VrsteVadbUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\VrsteVadbUC.Designer.cs">
+      <DependentUpon>VrsteVadbUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Obrazci\MojaClanarinaUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
