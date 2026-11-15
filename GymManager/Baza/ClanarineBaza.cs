@@ -211,6 +211,30 @@ namespace GymManager.Baza
             return seznam;
         }
 
+        // "Najpomembnejša" članarina za razlago, zakaj član nima veljavne članarine:
+        // najprej zamrznjena, nato kupljena vnaprej (aktivna, ki se še ni začela), nato čakajoča,
+        // sicer zadnja (potekla). Preklicane ne štejejo. Vrne null, če člana nima nobene.
+        public static Clanarina ZadnjaClanarina(int clanId)
+        {
+            string sql = SelectClanarine + @"
+                WHERE c.clan_id = @id AND c.status <> 'preklicana'
+                ORDER BY CASE c.status WHEN 'zamrznjena' THEN 0 WHEN 'aktivna' THEN 1
+                                       WHEN 'caka_placilo' THEN 2 ELSE 3 END,
+                         c.datum_do DESC, c.id DESC
+                LIMIT 1";
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", clanId);
+                    List<Clanarina> seznam = PreberiSeznam(ukaz);
+                    return seznam.Count > 0 ? seznam[0] : null;
+                }
+            }
+        }
+
         // Ali ima član na podani dan veljavno (aktivno) članarino?
         // Uporabimo pri prijavi na vadbo: članarina mora veljati na dan vadbe.
         // Zamrznjena ne šteje (med zamrznitvijo prijava na vadbe ni mogoča).

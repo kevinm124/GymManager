@@ -120,6 +120,27 @@
     </Compile>
     <Compile Include="Modeli\VrstaVadbe.cs" />
     <Compile Include="Modeli\PrijavaVadbe.cs" />
+    <Compile Include="Modeli\Obisk.cs" />
+    <Compile Include="Baza\ObiskiBaza.cs" />
+    <Compile Include="Pomocniki\Vstop.cs" />
+    <Compile Include="Obrazci\EvidencaObiskovUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\EvidencaObiskovUC.Designer.cs">
+      <DependentUpon>EvidencaObiskovUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\MojiObiskiUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\MojiObiskiUC.Designer.cs">
+      <DependentUpon>MojiObiskiUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ZgodovinaObiskovObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ZgodovinaObiskovObrazec.Designer.cs">
+      <DependentUpon>ZgodovinaObiskovObrazec.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pomocniki\PrijavaNaVadbo.cs" />
     <Compile Include="Obrazci\MojeVadbeUC.cs">
       <SubType>UserControl</SubType>
