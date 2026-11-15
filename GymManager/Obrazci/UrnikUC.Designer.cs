@@ -65,6 +65,8 @@ namespace GymManager.Obrazci
             this.flpGumbi.Controls.Add(this.btnPrijavljeni);
             this.flpGumbi.Controls.Add(this.btnUredi);
             this.flpGumbi.Controls.Add(this.btnOdpovej);
+            this.flpGumbi.AutoSize = true;
+            this.flpGumbi.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.flpGumbi.Dock = System.Windows.Forms.DockStyle.Right;
             this.flpGumbi.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.flpGumbi.Location = new System.Drawing.Point(500, 0);
@@ -79,7 +81,7 @@ namespace GymManager.Obrazci
             this.btnDodaj.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDodaj.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDodaj.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
-            this.btnDodaj.Location = new System.Drawing.Point(287, 19);
+            this.btnDodaj.Location = new System.Drawing.Point(447, 19);
             this.btnDodaj.Name = "btnDodaj";
             this.btnDodaj.Sekundarni = false;
             this.btnDodaj.Size = new System.Drawing.Size(150, 40);
@@ -92,9 +94,10 @@ namespace GymManager.Obrazci
             this.btnPrijavljeni.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrijavljeni.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrijavljeni.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnPrijavljeni.Location = new System.Drawing.Point(291, 19);
             this.btnPrijavljeni.Name = "btnPrijavljeni";
             this.btnPrijavljeni.Sekundarni = true;
-            this.btnPrijavljeni.Size = new System.Drawing.Size(150, 40);
+            this.btnPrijavljeni.Size = new System.Drawing.Size(120, 40);
             this.btnPrijavljeni.TabIndex = 1;
             this.btnPrijavljeni.Text = "Prijavljeni";
             this.btnPrijavljeni.Click += new System.EventHandler(this.btnPrijavljeni_Click);
@@ -104,7 +107,7 @@ namespace GymManager.Obrazci
             this.btnUredi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUredi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUredi.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
-            this.btnUredi.Location = new System.Drawing.Point(181, 19);
+            this.btnUredi.Location = new System.Drawing.Point(185, 19);
             this.btnUredi.Name = "btnUredi";
             this.btnUredi.Sekundarni = true;
             this.btnUredi.Size = new System.Drawing.Size(100, 40);
@@ -117,10 +120,10 @@ namespace GymManager.Obrazci
             this.btnOdpovej.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdpovej.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOdpovej.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
-            this.btnOdpovej.Location = new System.Drawing.Point(25, 19);
+            this.btnOdpovej.Location = new System.Drawing.Point(29, 19);
             this.btnOdpovej.Name = "btnOdpovej";
             this.btnOdpovej.Sekundarni = true;
-            this.btnOdpovej.Size = new System.Drawing.Size(150, 40);
+            this.btnOdpovej.Size = new System.Drawing.Size(140, 40);
             this.btnOdpovej.TabIndex = 2;
             this.btnOdpovej.Text = "Odpovej termin";
             this.btnOdpovej.Click += new System.EventHandler(this.btnOdpovej_Click);
@@ -221,6 +224,7 @@ namespace GymManager.Obrazci
             this.pnlOrodja.ResumeLayout(false);
             this.pnlOrodja.PerformLayout();
             this.flpGumbi.ResumeLayout(false);
+            this.flpGumbi.PerformLayout();
             this.pnlKartica.ResumeLayout(false);
             this.ResumeLayout(false);
 

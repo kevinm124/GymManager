@@ -9,8 +9,8 @@ namespace GymManager.Pomocniki
     // Uporabljata ju član (razdelek "Vadbe") in receptor (okno "Prijavljeni").
     public static class PrijavaNaVadbo
     {
-        // TODO (Kevin): Ali se član (clanId) sme prijaviti na termin t?
-        //   Preveri po vrsti in ob PRVI napaki vrni besedilo napake (return Jezik.T("..."));).
+        // Ali se član sme prijaviti na termin? Preveri po vrsti: vadba ni odpovedana, se še ni začela,
+        // član ima na dan vadbe veljavno članarino, še ni prijavljen in vadba ni polna.
         public static string PreveriPrijavo(TerminVadbe t, int clanId)
         {
             if (t.Odpovedan)
