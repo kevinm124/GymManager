@@ -211,6 +211,27 @@ namespace GymManager.Baza
             return seznam;
         }
 
+        // Ali ima član na podani dan veljavno (aktivno) članarino?
+        // Uporabimo pri prijavi na vadbo: članarina mora veljati na dan vadbe.
+        // Zamrznjena ne šteje (med zamrznitvijo prijava na vadbe ni mogoča).
+        public static bool VeljaNaDan(int clanId, DateTime dan)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"SELECT COUNT(*) FROM clanarine c
+                               JOIN uporabniki u ON u.id = c.clan_id
+                               WHERE c.clan_id = @id AND c.status = 'aktivna' AND u.aktiven = 1
+                                 AND c.datum_od <= @dan AND c.datum_do >= @dan";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", clanId);
+                    ukaz.Parameters.AddWithValue("@dan", Oblika.ZaBazo(dan.Date));
+                    return Convert.ToInt32(ukaz.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
         // Do kdaj velja člana trenutna (aktivna ali zamrznjena) članarina. null = nima veljavne članarine.
         // Uporabimo jo pri podaljšanju: nova članarina se začne dan po tem datumu.
         public static DateTime? KonecVeljavneClanarine(int clanId)

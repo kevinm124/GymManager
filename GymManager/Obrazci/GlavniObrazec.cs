@@ -209,6 +209,7 @@ namespace GymManager.Obrazci
                 case "moja_clanarina": return new MojaClanarinaUC();
                 case "urnik": return new UrnikUC();
                 case "vrste_vadb": return new VrsteVadbUC();
+                case "moje_vadbe": return new MojeVadbeUC();
                 default: return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
             }
         }

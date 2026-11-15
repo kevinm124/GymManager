@@ -31,6 +31,7 @@ namespace GymManager.Obrazci
             this.pnlOrodja = new System.Windows.Forms.Panel();
             this.flpGumbi = new System.Windows.Forms.FlowLayoutPanel();
             this.btnDodaj = new GymManager.Kontrole.ZeleniGumb();
+            this.btnPrijavljeni = new GymManager.Kontrole.ZeleniGumb();
             this.btnUredi = new GymManager.Kontrole.ZeleniGumb();
             this.btnOdpovej = new GymManager.Kontrole.ZeleniGumb();
             this.lblTeden = new System.Windows.Forms.Label();
@@ -61,14 +62,15 @@ namespace GymManager.Obrazci
             // flpGumbi
             //
             this.flpGumbi.Controls.Add(this.btnDodaj);
+            this.flpGumbi.Controls.Add(this.btnPrijavljeni);
             this.flpGumbi.Controls.Add(this.btnUredi);
             this.flpGumbi.Controls.Add(this.btnOdpovej);
             this.flpGumbi.Dock = System.Windows.Forms.DockStyle.Right;
             this.flpGumbi.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flpGumbi.Location = new System.Drawing.Point(660, 0);
+            this.flpGumbi.Location = new System.Drawing.Point(500, 0);
             this.flpGumbi.Name = "flpGumbi";
             this.flpGumbi.Padding = new System.Windows.Forms.Padding(0, 16, 0, 0);
-            this.flpGumbi.Size = new System.Drawing.Size(440, 76);
+            this.flpGumbi.Size = new System.Drawing.Size(600, 76);
             this.flpGumbi.TabIndex = 4;
             this.flpGumbi.WrapContents = false;
             //
@@ -84,6 +86,18 @@ namespace GymManager.Obrazci
             this.btnDodaj.TabIndex = 0;
             this.btnDodaj.Text = "+ Nov termin";
             this.btnDodaj.Click += new System.EventHandler(this.btnDodaj_Click);
+            //
+            // btnPrijavljeni
+            //
+            this.btnPrijavljeni.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPrijavljeni.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrijavljeni.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnPrijavljeni.Name = "btnPrijavljeni";
+            this.btnPrijavljeni.Sekundarni = true;
+            this.btnPrijavljeni.Size = new System.Drawing.Size(150, 40);
+            this.btnPrijavljeni.TabIndex = 1;
+            this.btnPrijavljeni.Text = "Prijavljeni";
+            this.btnPrijavljeni.Click += new System.EventHandler(this.btnPrijavljeni_Click);
             //
             // btnUredi
             //
@@ -221,6 +235,7 @@ namespace GymManager.Obrazci
         private System.Windows.Forms.Label lblTeden;
         private System.Windows.Forms.FlowLayoutPanel flpGumbi;
         private GymManager.Kontrole.ZeleniGumb btnDodaj;
+        private GymManager.Kontrole.ZeleniGumb btnPrijavljeni;
         private GymManager.Kontrole.ZeleniGumb btnUredi;
         private GymManager.Kontrole.ZeleniGumb btnOdpovej;
         private GymManager.Kontrole.ZaobljenPanel pnlKartica;

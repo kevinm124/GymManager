@@ -32,6 +32,9 @@ namespace GymManager.Kontrole
 
         public TerminVadbe Izbrani { get; private set; }
 
+        // Id-ji terminov, ki jih označimo kot "prijavljen" (zelen rob in kljukica) – uporablja član
+        public HashSet<int> Oznaceni { get; set; } = new HashSet<int>();
+
         public event EventHandler TerminDvoklik;
         public event EventHandler<DateTime> PraznoDvoklik;
 
@@ -235,6 +238,11 @@ namespace GymManager.Kontrole
                     using (Pen rob = new Pen(Tema.Besedilo, 2))
                         g.DrawPath(rob, pot);
                 }
+                else if (Oznaceni.Contains(t.Id))
+                {
+                    using (Pen rob = new Pen(Tema.Poudarek, 2))
+                        g.DrawPath(rob, pot);
+                }
             }
 
             // Besedilo v bloku: naziv, ura, zasedenost
@@ -247,13 +255,15 @@ namespace GymManager.Kontrole
             using (SolidBrush s = new SolidBrush(Tema.BesediloSekundarno))
             using (StringFormat format = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
             {
+                // Termin, na katerega je član prijavljen, ima pred imenom kljukico
+                string naziv = Oznaceni.Contains(t.Id) ? "✓ " + t.Naziv : t.Naziv;
                 string zasedenost = t.Odpovedan ? Jezik.T("Odpovedan") : t.Prijavljenih + "/" + t.Kapaciteta;
                 Color barva2 = t.Odpovedan ? Tema.Napaka : (!koncan && t.JePoln ? Tema.Opozorilo : Tema.BesediloSekundarno);
 
                 if (notranji.Height > 30)
                 {
                     // Visok blok: naziv, pod njim ura in zasedenost
-                    g.DrawString(t.Naziv, krepko, b, new RectangleF(notranji.X, notranji.Y, notranji.Width, 16), format);
+                    g.DrawString(naziv, krepko, b, new RectangleF(notranji.X, notranji.Y, notranji.Width, 16), format);
                     string vrstica2 = t.Odpovedan ? zasedenost : Oblika.Ura(t.Zacetek) + "  ·  " + zasedenost;
                     using (SolidBrush b2 = new SolidBrush(barva2))
                         g.DrawString(vrstica2, majhno, b2, new RectangleF(notranji.X, notranji.Y + 16, notranji.Width, 14), format);
@@ -263,7 +273,7 @@ namespace GymManager.Kontrole
                     // Nizek blok: naziv levo, zasedenost desno v isti vrstici
                     SizeF velikost = g.MeasureString(zasedenost, majhno);
                     float sirinaDesno = notranji.Width > 90 ? velikost.Width + 2 : 0;
-                    g.DrawString(t.Naziv, krepko, b, new RectangleF(notranji.X, notranji.Y, notranji.Width - sirinaDesno, 16), format);
+                    g.DrawString(naziv, krepko, b, new RectangleF(notranji.X, notranji.Y, notranji.Width - sirinaDesno, 16), format);
                     if (sirinaDesno > 0)
                     {
                         using (SolidBrush b2 = new SolidBrush(barva2))

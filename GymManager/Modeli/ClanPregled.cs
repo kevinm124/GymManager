@@ -23,5 +23,11 @@ namespace GymManager.Modeli
         {
             get { return Ime + " " + Priimek; }
         }
+
+        // Za prikaz v ComboBoxu (DisplayMember = "Prikaz"), npr. "Ana Novak (clan@gym.si)"
+        public string Prikaz
+        {
+            get { return PolnoIme + " (" + Email + ")"; }
+        }
     }
 }

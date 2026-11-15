@@ -119,6 +119,20 @@
       <DependentUpon>ClanObrazec.cs</DependentUpon>
     </Compile>
     <Compile Include="Modeli\VrstaVadbe.cs" />
+    <Compile Include="Modeli\PrijavaVadbe.cs" />
+    <Compile Include="Pomocniki\PrijavaNaVadbo.cs" />
+    <Compile Include="Obrazci\MojeVadbeUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\MojeVadbeUC.Designer.cs">
+      <DependentUpon>MojeVadbeUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\PrijavljeniObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\PrijavljeniObrazec.Designer.cs">
+      <DependentUpon>PrijavljeniObrazec.cs</DependentUpon>
+    </Compile>
     <Compile Include="Kontrole\UrnikKontrola.cs">
       <SubType>Component</SubType>
     </Compile>

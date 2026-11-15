@@ -123,6 +123,32 @@ namespace GymManager.Baza
             return termini;
         }
 
+        // En termin po id-ju (z aktualnim številom prijavljenih). Če ga ni, vrne null.
+        public static TerminVadbe PoisciTermin(int terminId)
+        {
+            string sql = @"SELECT t.*, v.naziv, v.barva,
+                                  (SELECT COUNT(*) FROM prijave_vadbe p
+                                   WHERE p.termin_id = t.id AND p.status = 'prijavljen') AS prijavljenih
+                           FROM termini_vadb t
+                           JOIN vrste_vadb v ON v.id = t.vrsta_id
+                           WHERE t.id = @id";
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", terminId);
+                    using (var bralec = ukaz.ExecuteReader())
+                    {
+                        if (bralec.Read())
+                            return PreberiTermin(bralec);
+                    }
+                }
+            }
+            return null;
+        }
+
         // Neodpovedani termini v tednu, ki se začne s podanim ponedeljkom (za začetno stran)
         public static List<TerminVadbe> PreberiTermineTedna(DateTime ponedeljek)
         {
@@ -204,6 +230,153 @@ namespace GymManager.Baza
                     ukaz.Parameters.AddWithValue("@zacetek", Oblika.ZaBazo(t.Zacetek));
                     ukaz.Parameters.AddWithValue("@konec", Oblika.ZaBazo(t.Konec));
                     return Convert.ToInt32(ukaz.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
+        // ===================== Prijave na vadbe =====================
+
+        // Ali je član trenutno prijavljen na termin (status "prijavljen")?
+        public static bool JePrijavljen(int terminId, int clanId)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = "SELECT COUNT(*) FROM prijave_vadbe WHERE termin_id = @t AND clan_id = @c AND status = 'prijavljen'";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@t", terminId);
+                    ukaz.Parameters.AddWithValue("@c", clanId);
+                    return Convert.ToInt32(ukaz.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
+        // Id-ji terminov v obdobju, na katere je član prijavljen (za oznako v koledarju)
+        public static HashSet<int> PrijavljeniTermini(int clanId, DateTime od, DateTime @do)
+        {
+            HashSet<int> idji = new HashSet<int>();
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"SELECT p.termin_id FROM prijave_vadbe p
+                               JOIN termini_vadb t ON t.id = p.termin_id
+                               WHERE p.clan_id = @c AND p.status = 'prijavljen'
+                                 AND t.zacetek >= @od AND t.zacetek < @do";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@c", clanId);
+                    ukaz.Parameters.AddWithValue("@od", Oblika.ZaBazo(od));
+                    ukaz.Parameters.AddWithValue("@do", Oblika.ZaBazo(@do));
+                    using (var bralec = ukaz.ExecuteReader())
+                    {
+                        while (bralec.Read())
+                            idji.Add(Convert.ToInt32(bralec["termin_id"]));
+                    }
+                }
+            }
+
+            return idji;
+        }
+
+        // Seznam prijavljenih na termin (za receptorja)
+        public static List<PrijavaVadbe> PreberiPrijavljene(int terminId)
+        {
+            List<PrijavaVadbe> prijave = new List<PrijavaVadbe>();
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"SELECT p.termin_id, p.clan_id, p.datum_prijave, u.ime || ' ' || u.priimek AS ime, u.email
+                               FROM prijave_vadbe p
+                               JOIN uporabniki u ON u.id = p.clan_id
+                               WHERE p.termin_id = @t AND p.status = 'prijavljen'
+                               ORDER BY p.datum_prijave";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@t", terminId);
+                    using (var bralec = ukaz.ExecuteReader())
+                    {
+                        while (bralec.Read())
+                        {
+                            PrijavaVadbe p = new PrijavaVadbe();
+                            p.TerminId = Convert.ToInt32(bralec["termin_id"]);
+                            p.ClanId = Convert.ToInt32(bralec["clan_id"]);
+                            p.ClanIme = bralec["ime"].ToString();
+                            p.ClanEmail = bralec["email"].ToString();
+                            p.DatumPrijave = Oblika.IzBaze(bralec["datum_prijave"].ToString());
+                            prijave.Add(p);
+                        }
+                    }
+                }
+            }
+
+            return prijave;
+        }
+
+        // Prijavi člana na termin. Pravila preveri PrijavaNaVadbo.PreveriPrijavo (pred klicem te metode).
+        // Ker je (termin_id, clan_id) UNIQUE, člana, ki se je prej odjavil, samo spet označimo kot prijavljenega.
+        // Zasedenost preverimo še enkrat v transakciji: če bi se dva hkrati prijavila na zadnje mesto,
+        // drugi dobi napako in vadba ne more biti "prepolna".
+        public static void Prijavi(int terminId, int clanId)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var transakcija = povezava.BeginTransaction())
+                {
+                    string sqlProsto = @"SELECT t.kapaciteta - (SELECT COUNT(*) FROM prijave_vadbe p
+                                                               WHERE p.termin_id = t.id AND p.status = 'prijavljen')
+                                         FROM termini_vadb t WHERE t.id = @t";
+                    using (var ukaz = new SQLiteCommand(sqlProsto, povezava, transakcija))
+                    {
+                        ukaz.Parameters.AddWithValue("@t", terminId);
+                        if (Convert.ToInt32(ukaz.ExecuteScalar()) <= 0)
+                            throw new InvalidOperationException(Jezik.T("Vadba je polna."));
+                    }
+
+                    string sqlPosodobi = @"UPDATE prijave_vadbe SET status = 'prijavljen', datum_prijave = @zdaj
+                                           WHERE termin_id = @t AND clan_id = @c";
+                    int spremenjenih;
+                    using (var ukaz = new SQLiteCommand(sqlPosodobi, povezava, transakcija))
+                    {
+                        ukaz.Parameters.AddWithValue("@zdaj", Oblika.ZaBazo(DateTime.Now));
+                        ukaz.Parameters.AddWithValue("@t", terminId);
+                        ukaz.Parameters.AddWithValue("@c", clanId);
+                        spremenjenih = ukaz.ExecuteNonQuery();
+                    }
+
+                    if (spremenjenih == 0)
+                    {
+                        string sqlVstavi = @"INSERT INTO prijave_vadbe (termin_id, clan_id, status, datum_prijave)
+                                             VALUES (@t, @c, 'prijavljen', @zdaj)";
+                        using (var ukaz = new SQLiteCommand(sqlVstavi, povezava, transakcija))
+                        {
+                            ukaz.Parameters.AddWithValue("@t", terminId);
+                            ukaz.Parameters.AddWithValue("@c", clanId);
+                            ukaz.Parameters.AddWithValue("@zdaj", Oblika.ZaBazo(DateTime.Now));
+                            ukaz.ExecuteNonQuery();
+                        }
+                    }
+
+                    transakcija.Commit();
+                }
+            }
+        }
+
+        // Odjava: prijava ostane v bazi s statusom "odjavljen" (zgodovina)
+        public static void Odjavi(int terminId, int clanId)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = "UPDATE prijave_vadbe SET status = 'odjavljen' WHERE termin_id = @t AND clan_id = @c";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@t", terminId);
+                    ukaz.Parameters.AddWithValue("@c", clanId);
+                    ukaz.ExecuteNonQuery();
                 }
             }
         }

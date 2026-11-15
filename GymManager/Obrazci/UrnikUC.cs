@@ -125,6 +125,20 @@ namespace GymManager.Obrazci
             }
         }
 
+        // Seznam prijavljenih na izbrani termin (receptor lahko prijavi ali odjavi člana)
+        private void btnPrijavljeni_Click(object sender, EventArgs e)
+        {
+            TerminVadbe t = IzbraniTermin();
+            if (t == null)
+                return;
+
+            using (PrijavljeniObrazec obrazec = new PrijavljeniObrazec(t))
+            {
+                obrazec.ShowDialog(FindForm());
+            }
+            NaloziTeden(); // zasedenost se je morda spremenila
+        }
+
         private void btnOdpovej_Click(object sender, EventArgs e)
         {
             TerminVadbe t = IzbraniTermin();
