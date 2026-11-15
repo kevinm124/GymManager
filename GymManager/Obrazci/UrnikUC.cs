@@ -7,50 +7,36 @@ using GymManager.Pomocniki;
 
 namespace GymManager.Obrazci
 {
-    // Razdelek "Urnik vadb" (receptor in admin): termini po tednih z zasedenostjo,
+    // Razdelek "Urnik vadb" (receptor in admin): tedenski koledar terminov (UrnikKontrola),
     // dodajanje, urejanje in odpoved terminov.
+    //   - klik na termin ga izbere, dvoklik ga odpre za urejanje
+    //   - dvoklik na prazno mesto doda nov termin ob tisti uri
     public partial class UrnikUC : UserControl
     {
-        private static readonly string[] dnevi = { "Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja" };
-
         // Ponedeljek tedna, ki ga trenutno gledamo
         private DateTime ponedeljek = VadbeBaza.PonedeljekTedna(DateTime.Today);
 
         public UrnikUC()
         {
             InitializeComponent();
+
+            urnik.TerminDvoklik += urnik_TerminDvoklik;
+            urnik.PraznoDvoklik += urnik_PraznoDvoklik;
+
             Jezik.PrevediKontrole(this);
             NaloziTeden();
         }
 
         private void NaloziTeden()
         {
-            DateTime nedelja = ponedeljek.AddDays(6);
-            lblTeden.Text = Oblika.Datum(ponedeljek) + "  –  " + Oblika.Datum(nedelja);
+            lblTeden.Text = Oblika.Datum(ponedeljek) + "  –  " + Oblika.Datum(ponedeljek.AddDays(6));
 
             try
             {
                 List<TerminVadbe> termini = VadbeBaza.PreberiTermine(ponedeljek, ponedeljek.AddDays(7), true);
-
-                dgvTermini.Rows.Clear();
-                foreach (TerminVadbe t in termini)
-                {
-                    // (int)DayOfWeek: nedelja = 0, ponedeljek = 1 ... zato zamik
-                    int indeksDneva = ((int)t.Zacetek.DayOfWeek + 6) % 7;
-
-                    int indeks = dgvTermini.Rows.Add(
-                        "",
-                        Jezik.T(dnevi[indeksDneva]) + ", " + t.Zacetek.ToString("d. M."),
-                        Oblika.Ura(t.Zacetek) + " – " + Oblika.Ura(t.Konec),
-                        t.Naziv,
-                        t.Trener,
-                        t.Dvorana,
-                        t.Prijavljenih + "/" + t.Kapaciteta,
-                        "");
-                    dgvTermini.Rows[indeks].Tag = t;
-                }
-
-                lblStevilo.Text = Jezik.T("Terminov v tednu: {0}", termini.Count);
+                urnik.Nastavi(ponedeljek, termini);
+                lblStevilo.Text = Jezik.T("Terminov v tednu: {0}", termini.Count)
+                    + "   ·   " + Jezik.T("Dvoklik na prazno mesto doda termin, dvoklik na termin ga odpre.");
             }
             catch (Exception ex)
             {
@@ -58,54 +44,11 @@ namespace GymManager.Obrazci
             }
         }
 
-        // Barvni trak (barva vadbe) in status termina
-        private void dgvTermini_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
-
-            TerminVadbe t = dgvTermini.Rows[e.RowIndex].Tag as TerminVadbe;
-            if (t == null)
-                return;
-
-            if (e.ColumnIndex == colBarva.Index && !string.IsNullOrEmpty(t.Barva))
-            {
-                e.CellStyle.BackColor = Tema.Barva(t.Barva);
-                e.CellStyle.SelectionBackColor = Tema.Barva(t.Barva);
-            }
-            else if (e.ColumnIndex == colStatus.Index)
-            {
-                if (t.Odpovedan)
-                {
-                    e.Value = Jezik.T("Odpovedan");
-                    e.CellStyle.ForeColor = Tema.Napaka;
-                }
-                else if (t.Konec < DateTime.Now)
-                {
-                    e.Value = Jezik.T("Končan");
-                    e.CellStyle.ForeColor = Tema.BesediloSekundarno;
-                }
-                else if (t.JePoln)
-                {
-                    e.Value = Jezik.T("Polno");
-                    e.CellStyle.ForeColor = Tema.Opozorilo;
-                }
-                else
-                {
-                    e.Value = Jezik.T("Prosta mesta: {0}", t.Kapaciteta - t.Prijavljenih);
-                    e.CellStyle.ForeColor = Tema.Poudarek;
-                }
-                e.CellStyle.SelectionForeColor = Tema.BesediloNaPoudarku;
-                e.FormattingApplied = true;
-            }
-        }
-
         private TerminVadbe IzbraniTermin()
         {
-            TerminVadbe t = dgvTermini.CurrentRow == null ? null : dgvTermini.CurrentRow.Tag as TerminVadbe;
-            if (t == null)
-                Sporocilo.Opozorilo(Jezik.T("Najprej izberite termin v tabeli."));
-            return t;
+            if (urnik.Izbrani == null)
+                Sporocilo.Opozorilo(Jezik.T("Najprej kliknite termin v urniku."));
+            return urnik.Izbrani;
         }
 
         private void btnPrejsnji_Click(object sender, EventArgs e)
@@ -126,12 +69,27 @@ namespace GymManager.Obrazci
             NaloziTeden();
         }
 
+        // Nov termin z gumbom: jutri ob 18:00 (ali ponedeljek izbranega tedna, če gledamo naprej)
         private void btnDodaj_Click(object sender, EventArgs e)
         {
-            // Privzeti dan novega termina: jutri, če gledamo ta teden, sicer ponedeljek izbranega tedna
-            DateTime privzetDan = ponedeljek > DateTime.Today ? ponedeljek : DateTime.Today.AddDays(1);
+            DateTime dan = ponedeljek > DateTime.Today ? ponedeljek : DateTime.Today.AddDays(1);
+            DodajTermin(dan.AddHours(18));
+        }
 
-            using (TerminObrazec obrazec = new TerminObrazec(null, privzetDan))
+        // Nov termin z dvoklikom na prazno mesto: dan in ura, kamor je uporabnik kliknil
+        private void urnik_PraznoDvoklik(object sender, DateTime zacetek)
+        {
+            if (zacetek <= DateTime.Now)
+            {
+                Sporocilo.Opozorilo(Jezik.T("Termin mora biti v prihodnosti."));
+                return;
+            }
+            DodajTermin(zacetek);
+        }
+
+        private void DodajTermin(DateTime zacetek)
+        {
+            using (TerminObrazec obrazec = new TerminObrazec(null, zacetek))
             {
                 if (obrazec.ShowDialog(FindForm()) == DialogResult.OK)
                     NaloziTeden();
@@ -143,10 +101,9 @@ namespace GymManager.Obrazci
             UrediIzbranega();
         }
 
-        private void dgvTermini_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void urnik_TerminDvoklik(object sender, EventArgs e)
         {
-            if (e.RowIndex >= 0)
-                UrediIzbranega();
+            UrediIzbranega();
         }
 
         private void UrediIzbranega()
@@ -161,7 +118,7 @@ namespace GymManager.Obrazci
                 return;
             }
 
-            using (TerminObrazec obrazec = new TerminObrazec(t, t.Zacetek.Date))
+            using (TerminObrazec obrazec = new TerminObrazec(t, t.Zacetek))
             {
                 if (obrazec.ShowDialog(FindForm()) == DialogResult.OK)
                     NaloziTeden();

@@ -38,20 +38,11 @@ namespace GymManager.Obrazci
             this.btnNaslednji = new GymManager.Kontrole.ZeleniGumb();
             this.btnPrejsnji = new GymManager.Kontrole.ZeleniGumb();
             this.pnlKartica = new GymManager.Kontrole.ZaobljenPanel();
-            this.dgvTermini = new System.Windows.Forms.DataGridView();
-            this.colBarva = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDan = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUra = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colVadba = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTrener = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDvorana = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colZasedenost = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.urnik = new GymManager.Kontrole.UrnikKontrola();
             this.lblStevilo = new System.Windows.Forms.Label();
             this.pnlOrodja.SuspendLayout();
             this.flpGumbi.SuspendLayout();
             this.pnlKartica.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTermini)).BeginInit();
             this.SuspendLayout();
             //
             // pnlOrodja
@@ -172,7 +163,7 @@ namespace GymManager.Obrazci
             // pnlKartica
             //
             this.pnlKartica.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(24)))));
-            this.pnlKartica.Controls.Add(this.dgvTermini);
+            this.pnlKartica.Controls.Add(this.urnik);
             this.pnlKartica.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlKartica.Location = new System.Drawing.Point(0, 76);
             this.pnlKartica.Name = "pnlKartica";
@@ -181,83 +172,14 @@ namespace GymManager.Obrazci
             this.pnlKartica.Size = new System.Drawing.Size(1100, 532);
             this.pnlKartica.TabIndex = 1;
             //
-            // dgvTermini
+            // urnik
             //
-            this.dgvTermini.AllowUserToAddRows = false;
-            this.dgvTermini.AllowUserToDeleteRows = false;
-            this.dgvTermini.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colBarva,
-            this.colDan,
-            this.colUra,
-            this.colVadba,
-            this.colTrener,
-            this.colDvorana,
-            this.colZasedenost,
-            this.colStatus});
-            this.dgvTermini.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvTermini.Location = new System.Drawing.Point(12, 12);
-            this.dgvTermini.MultiSelect = false;
-            this.dgvTermini.Name = "dgvTermini";
-            this.dgvTermini.ReadOnly = true;
-            this.dgvTermini.RowHeadersVisible = false;
-            this.dgvTermini.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvTermini.Size = new System.Drawing.Size(1076, 508);
-            this.dgvTermini.TabIndex = 0;
-            this.dgvTermini.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTermini_CellDoubleClick);
-            this.dgvTermini.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvTermini_CellFormatting);
-            //
-            // colBarva
-            //
-            this.colBarva.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.colBarva.HeaderText = "";
-            this.colBarva.Name = "colBarva";
-            this.colBarva.ReadOnly = true;
-            this.colBarva.Width = 12;
-            //
-            // colDan
-            //
-            this.colDan.HeaderText = "Dan";
-            this.colDan.Name = "colDan";
-            this.colDan.ReadOnly = true;
-            //
-            // colUra
-            //
-            this.colUra.FillWeight = 80F;
-            this.colUra.HeaderText = "Ura";
-            this.colUra.Name = "colUra";
-            this.colUra.ReadOnly = true;
-            //
-            // colVadba
-            //
-            this.colVadba.HeaderText = "Vadba";
-            this.colVadba.Name = "colVadba";
-            this.colVadba.ReadOnly = true;
-            //
-            // colTrener
-            //
-            this.colTrener.HeaderText = "Trener";
-            this.colTrener.Name = "colTrener";
-            this.colTrener.ReadOnly = true;
-            //
-            // colDvorana
-            //
-            this.colDvorana.FillWeight = 80F;
-            this.colDvorana.HeaderText = "Dvorana";
-            this.colDvorana.Name = "colDvorana";
-            this.colDvorana.ReadOnly = true;
-            //
-            // colZasedenost
-            //
-            this.colZasedenost.FillWeight = 70F;
-            this.colZasedenost.HeaderText = "Zasedenost";
-            this.colZasedenost.Name = "colZasedenost";
-            this.colZasedenost.ReadOnly = true;
-            //
-            // colStatus
-            //
-            this.colStatus.HeaderText = "Status";
-            this.colStatus.Name = "colStatus";
-            this.colStatus.ReadOnly = true;
+            this.urnik.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.urnik.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.urnik.Location = new System.Drawing.Point(12, 12);
+            this.urnik.Name = "urnik";
+            this.urnik.Size = new System.Drawing.Size(1076, 508);
+            this.urnik.TabIndex = 0;
             //
             // lblStevilo
             //
@@ -286,7 +208,6 @@ namespace GymManager.Obrazci
             this.pnlOrodja.PerformLayout();
             this.flpGumbi.ResumeLayout(false);
             this.pnlKartica.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTermini)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -303,15 +224,7 @@ namespace GymManager.Obrazci
         private GymManager.Kontrole.ZeleniGumb btnUredi;
         private GymManager.Kontrole.ZeleniGumb btnOdpovej;
         private GymManager.Kontrole.ZaobljenPanel pnlKartica;
-        private System.Windows.Forms.DataGridView dgvTermini;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colBarva;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colDan;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUra;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colVadba;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTrener;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colDvorana;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colZasedenost;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
+        private GymManager.Kontrole.UrnikKontrola urnik;
         private System.Windows.Forms.Label lblStevilo;
     }
 }

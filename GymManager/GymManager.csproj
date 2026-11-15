@@ -119,6 +119,9 @@
       <DependentUpon>ClanObrazec.cs</DependentUpon>
     </Compile>
     <Compile Include="Modeli\VrstaVadbe.cs" />
+    <Compile Include="Kontrole\UrnikKontrola.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Obrazci\TerminObrazec.cs">
       <SubType>Form</SubType>
     </Compile>

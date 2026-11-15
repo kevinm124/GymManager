@@ -15,7 +15,8 @@ namespace GymManager.Obrazci
         private readonly TerminVadbe termin; // null pri novem
         private bool nalagam = true;         // med nalaganjem ne spreminjamo trajanja ob izbiri vadbe
 
-        public TerminObrazec(TerminVadbe obstojeci, DateTime privzetDan)
+        // privzetZacetek: dan (in ura), ki ju predlagamo za nov termin (npr. kamor je uporabnik dvokliknil v urniku)
+        public TerminObrazec(TerminVadbe obstojeci, DateTime privzetZacetek)
         {
             InitializeComponent();
             termin = obstojeci;
@@ -41,8 +42,10 @@ namespace GymManager.Obrazci
             }
             else
             {
-                dtpDatum.Value = privzetDan.Date;
-                dtpUra.Value = DateTime.Today.AddHours(18); // privzeto ob 18:00
+                dtpDatum.Value = privzetZacetek.Date;
+                // Če ura ni podana (polnoč), predlagamo 18:00
+                TimeSpan ura = privzetZacetek.TimeOfDay == TimeSpan.Zero ? TimeSpan.FromHours(18) : privzetZacetek.TimeOfDay;
+                dtpUra.Value = DateTime.Today.Add(ura);
                 cmbDvorana.SelectedIndex = 0;
                 PrevzemiTrajanje();
             }
