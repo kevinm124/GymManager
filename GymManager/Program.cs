@@ -18,6 +18,9 @@ namespace GymManager
             {
                 // Ob prvem zagonu se ustvari datoteka gymmanager.db z vsemi tabelami
                 PovezavaBaze.InicializirajBazo();
+
+                // Članarine, ki jim je potekel datum, označimo kot "potekla"
+                ClanarineBaza.PosodobiPotekle();
             }
             catch (Exception ex)
             {

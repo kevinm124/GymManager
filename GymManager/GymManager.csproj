@@ -84,6 +84,65 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Baza\ClanarineBaza.cs" />
+    <Compile Include="Baza\ClaniBaza.cs" />
+    <Compile Include="Modeli\Clanarina.cs" />
+    <Compile Include="Modeli\ClanPregled.cs" />
+    <Compile Include="Pomocniki\ClanarinePravila.cs" />
+    <Compile Include="Obrazci\CakajocaPlacilaUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\CakajocaPlacilaUC.Designer.cs">
+      <DependentUpon>CakajocaPlacilaUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\CenikUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\CenikUC.Designer.cs">
+      <DependentUpon>CenikUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ClanarineUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ClanarineUC.Designer.cs">
+      <DependentUpon>ClanarineUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ClaniUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ClaniUC.Designer.cs">
+      <DependentUpon>ClaniUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ClanObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ClanObrazec.Designer.cs">
+      <DependentUpon>ClanObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ProdajaClanarineObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ProdajaClanarineObrazec.Designer.cs">
+      <DependentUpon>ProdajaClanarineObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\VrstaClanarineObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\VrstaClanarineObrazec.Designer.cs">
+      <DependentUpon>VrstaClanarineObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ZaposleniUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ZaposleniUC.Designer.cs">
+      <DependentUpon>ZaposleniUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\ZaposlenObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\ZaposlenObrazec.Designer.cs">
+      <DependentUpon>ZaposlenObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pomocniki\StatusPomocnik.cs" />
     <Compile Include="Baza\VadbeBaza.cs" />
     <Compile Include="Modeli\TerminVadbe.cs" />
     <Compile Include="Modeli\VrstaClanarine.cs" />

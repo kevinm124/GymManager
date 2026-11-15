@@ -19,6 +19,12 @@ namespace GymManager.Pomocniki
             return vloga == Clan;
         }
 
+        // Dodajanje in urejanje članov, prodaja članarin in potrjevanje plačil: admin in receptor
+        public static bool LahkoUrejaClane(string vloga)
+        {
+            return JeZaposleni(vloga);
+        }
+
         // Brisanje podatkov (člani, termini ...) sme samo admin
         public static bool LahkoBrise(string vloga)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data.SQLite;
 using GymManager.Modeli;
 using GymManager.Pomocniki;
@@ -113,6 +114,197 @@ namespace GymManager.Baza
                     ukaz.Parameters.AddWithValue("@jezik", jezik);
                     ukaz.Parameters.AddWithValue("@id", uporabnikId);
                     ukaz.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Poišče uporabnika po id-ju. Če ga ni, vrne null.
+        public static Uporabnik PoisciPoId(int id)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand("SELECT * FROM uporabniki WHERE id = @id", povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", id);
+                    using (var bralec = ukaz.ExecuteReader())
+                    {
+                        if (bralec.Read())
+                            return PreberiUporabnika(bralec);
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Vsi zaposleni (admini in receptorji), urejeni po priimku
+        public static List<Uporabnik> PreberiZaposlene()
+        {
+            List<Uporabnik> zaposleni = new List<Uporabnik>();
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = "SELECT * FROM uporabniki WHERE vloga IN ('admin', 'receptor') ORDER BY priimek, ime";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                using (var bralec = ukaz.ExecuteReader())
+                {
+                    while (bralec.Read())
+                        zaposleni.Add(PreberiUporabnika(bralec));
+                }
+            }
+
+            return zaposleni;
+        }
+
+        // Doda novega uporabnika (člana ali zaposlenega, glede na u.Vloga). Vrne njegov id.
+        public static int DodajUporabnika(Uporabnik u, string geslo)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"INSERT INTO uporabniki
+                    (ime, priimek, email, geslo_hash, telefon, datum_rojstva, visina_cm, jezik, vloga, pot_slike, qr_koda, aktiven)
+                    VALUES (@ime, @priimek, @email, @geslo_hash, @telefon, @datum_rojstva, @visina_cm, @jezik, @vloga, @pot_slike, @qr_koda, @aktiven);
+                    SELECT last_insert_rowid();";
+
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    DodajParametre(ukaz, u);
+                    ukaz.Parameters.AddWithValue("@geslo_hash", BCrypt.Net.BCrypt.HashPassword(geslo));
+                    ukaz.Parameters.AddWithValue("@jezik", string.IsNullOrEmpty(u.Jezik) ? "sl" : u.Jezik);
+                    ukaz.Parameters.AddWithValue("@qr_koda", Guid.NewGuid().ToString("N"));
+                    return Convert.ToInt32(ukaz.ExecuteScalar());
+                }
+            }
+        }
+
+        // Shrani spremenjene podatke uporabnika (geslo se tu ne spreminja, glej NastaviGeslo)
+        public static void PosodobiUporabnika(Uporabnik u)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"UPDATE uporabniki SET
+                    ime = @ime, priimek = @priimek, email = @email, telefon = @telefon,
+                    datum_rojstva = @datum_rojstva, visina_cm = @visina_cm, vloga = @vloga,
+                    pot_slike = @pot_slike, aktiven = @aktiven
+                    WHERE id = @id";
+
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    DodajParametre(ukaz, u);
+                    ukaz.Parameters.AddWithValue("@id", u.Id);
+                    ukaz.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Parametri, ki so enaki pri INSERT in UPDATE (da jih ne pišemo dvakrat)
+        private static void DodajParametre(SQLiteCommand ukaz, Uporabnik u)
+        {
+            ukaz.Parameters.AddWithValue("@ime", u.Ime);
+            ukaz.Parameters.AddWithValue("@priimek", u.Priimek);
+            ukaz.Parameters.AddWithValue("@email", u.Email.Trim());
+            ukaz.Parameters.AddWithValue("@telefon", u.Telefon);
+            ukaz.Parameters.AddWithValue("@datum_rojstva", u.DatumRojstva.HasValue
+                ? (object)Oblika.ZaBazo(u.DatumRojstva.Value) : DBNull.Value);
+            ukaz.Parameters.AddWithValue("@visina_cm", u.VisinaCm.HasValue ? (object)u.VisinaCm.Value : DBNull.Value);
+            ukaz.Parameters.AddWithValue("@vloga", u.Vloga);
+            ukaz.Parameters.AddWithValue("@pot_slike", string.IsNullOrEmpty(u.PotSlike) ? (object)DBNull.Value : u.PotSlike);
+            ukaz.Parameters.AddWithValue("@aktiven", u.Aktiven ? 1 : 0);
+        }
+
+        // Nastavi novo geslo (npr. ko ga receptor ponastavi članu, ki ga je pozabil)
+        public static void NastaviGeslo(int uporabnikId, string novoGeslo)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand("UPDATE uporabniki SET geslo_hash = @hash WHERE id = @id", povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@hash", BCrypt.Net.BCrypt.HashPassword(novoGeslo));
+                    ukaz.Parameters.AddWithValue("@id", uporabnikId);
+                    ukaz.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Aktivira ali deaktivira račun (neaktiven uporabnik se ne more prijaviti)
+        public static void NastaviAktiven(int uporabnikId, bool aktiven)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand("UPDATE uporabniki SET aktiven = @aktiven WHERE id = @id", povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@aktiven", aktiven ? 1 : 0);
+                    ukaz.Parameters.AddWithValue("@id", uporabnikId);
+                    ukaz.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Ali ima član kakšno plačilo? Takega člana ne smemo izbrisati (računi, statistika),
+        // lahko ga samo deaktiviramo.
+        public static bool ImaPlacila(int clanId)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = @"SELECT COUNT(*) FROM placila p
+                               JOIN clanarine c ON c.id = p.clanarina_id
+                               WHERE c.clan_id = @id";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@id", clanId);
+                    return Convert.ToInt32(ukaz.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
+        // Izbriše člana BREZ plačil skupaj z vsemi njegovimi podatki.
+        // Najprej je treba izbrisati vrstice, ki kažejo nanj (tuji ključi), zato vse v transakciji.
+        public static void IzbrisiClana(int clanId)
+        {
+            string[] ukazi =
+            {
+                "DELETE FROM zamrznitve WHERE clanarina_id IN (SELECT id FROM clanarine WHERE clan_id = @id)",
+                "DELETE FROM clanarine WHERE clan_id = @id",
+                "DELETE FROM prijave_vadbe WHERE clan_id = @id",
+                "DELETE FROM obiski WHERE clan_id = @id",
+                "DELETE FROM teza_vnosi WHERE clan_id = @id",
+                "DELETE FROM slike_napredka WHERE clan_id = @id",
+                "DELETE FROM uporabniki WHERE id = @id AND vloga = 'clan'"
+            };
+
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var transakcija = povezava.BeginTransaction())
+                {
+                    foreach (string sql in ukazi)
+                    {
+                        using (var ukaz = new SQLiteCommand(sql, povezava, transakcija))
+                        {
+                            ukaz.Parameters.AddWithValue("@id", clanId);
+                            ukaz.ExecuteNonQuery();
+                        }
+                    }
+                    transakcija.Commit();
+                }
+            }
+        }
+
+        // Koliko aktivnih adminov obstaja (zadnjega admina ne smemo deaktivirati)
+        public static int SteviloAktivnihAdminov()
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                using (var ukaz = new SQLiteCommand("SELECT COUNT(*) FROM uporabniki WHERE vloga = 'admin' AND aktiven = 1", povezava))
+                {
+                    return Convert.ToInt32(ukaz.ExecuteScalar());
                 }
             }
         }

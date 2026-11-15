@@ -114,7 +114,10 @@ namespace GymManager.Pomocniki
                 kontrola.ForeColor = Besedilo;
             }
 
-            foreach (Control otrok in kontrola.Controls)
+            // Kopija seznama, ker UporabiNaNapisu spreminja vrstni red kontrol (SendToBack)
+            Control[] otroci = new Control[kontrola.Controls.Count];
+            kontrola.Controls.CopyTo(otroci, 0);
+            foreach (Control otrok in otroci)
             {
                 Uporabi(otrok);
             }
@@ -123,6 +126,12 @@ namespace GymManager.Pomocniki
         private static void UporabiNaNapisu(Label napis)
         {
             string slog = napis.Tag as string;
+
+            // Oznaka nad vnosnim poljem je lahko za nekaj pikslov višja od prostora nad njim.
+            // Če je v ospredju, prekrije zgornji rob polja, zato jo damo v ozadje.
+            // (Samo nezasidrane oznake: pri zasidranih bi to spremenilo postavitev.)
+            if (napis.Dock == DockStyle.None)
+                napis.SendToBack();
 
             if (slog == "naslov")
             {

@@ -56,6 +56,7 @@ namespace GymManager.Pomocniki
         // Ob prvem klicu si zapomnimo slovensko (izvirno) besedilo vsake kontrole,
         // da lahko kasneje preklopimo nazaj iz angleščine v slovenščino.
         private static readonly Dictionary<Control, string> izvirnaBesedila = new Dictionary<Control, string>();
+        private static readonly HashSet<ComboBox> prevedeniComboBoxi = new HashSet<ComboBox>();
 
         // Kliči na koncu konstruktorja obrazca (po InitializeComponent) in ob menjavi jezika.
         // POZOR: besedila, ki jih nastavi koda (npr. ime prijavljenega uporabnika),
@@ -76,6 +77,22 @@ namespace GymManager.Pomocniki
 
                 kontrola.Text = T(izvirnaBesedila[kontrola]);
             }
+
+            // ComboBox: vrednosti ostanejo slovenske (uporablja jih koda), prevede se samo prikaz.
+            // Dogodek Format se pokliče za vsako vrstico, preden se izriše.
+            if (kontrola is ComboBox izbira && !prevedeniComboBoxi.Contains(izbira))
+            {
+                prevedeniComboBoxi.Add(izbira);
+                izbira.Disposed += (s, e) => prevedeniComboBoxi.Remove(izbira);
+                izbira.FormattingEnabled = true;
+                izbira.Format += (s, e) =>
+                {
+                    if (e.ListItem is string besedilo)
+                        e.Value = T(besedilo);
+                };
+            }
+            if (kontrola is ComboBox osvezi)
+                osvezi.Invalidate();
 
             // Glave stolpcev v tabeli: izvirno besedilo shranimo v Tag stolpca
             if (kontrola is DataGridView tabela)

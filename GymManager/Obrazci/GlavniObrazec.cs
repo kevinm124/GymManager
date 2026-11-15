@@ -170,11 +170,19 @@ namespace GymManager.Obrazci
             Tema.Uporabi(vsebina);
         }
 
-        // Tukaj bomo v naslednjih fazah dodajali prave razdelke, npr.:
-        //   if (razdelek == "clani") return new ClaniUC();
+        // Za vsak razdelek ustvari ustrezen UserControl.
+        // Razdelki, ki jih še nismo naredili, pokažejo "Ta razdelek bomo naredili v fazi X".
         private UserControl UstvariRazdelek(string razdelek)
         {
-            return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
+            switch (razdelek)
+            {
+                case "clani": return new ClaniUC();
+                case "clanarine": return new ClanarineUC();
+                case "cakajoca_placila": return new CakajocaPlacilaUC();
+                case "zaposleni": return new ZaposleniUC();
+                case "cenik": return new CenikUC();
+                default: return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
+            }
         }
 
         private void btnOdjava_Click(object sender, EventArgs e)
