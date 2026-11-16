@@ -114,7 +114,7 @@ namespace GymManager.Obrazci
             this.lblNamig.Size = new System.Drawing.Size(360, 19);
             this.lblNamig.TabIndex = 2;
             this.lblNamig.Tag = "sekundarno";
-            this.lblNamig.Text = "Vpiši ime, e-mail ali ID člana. Enter izbere prvega zadetka.";
+            this.lblNamig.Text = "Vpiši ime, e-mail ali ID člana ali skeniraj QR kodo. Enter izbere prvega zadetka.";
             //
             // dgvZadetki
             //

@@ -252,7 +252,7 @@ namespace GymManager.Obrazci
             this.lblPodnavodilo.Size = new System.Drawing.Size(568, 60);
             this.lblPodnavodilo.TabIndex = 1;
             this.lblPodnavodilo.Tag = "sekundarno";
-            this.lblPodnavodilo.Text = "Drži telefon ali člansko kartico pred kamero.";
+            this.lblPodnavodilo.Text = "Ob prihodu in ob odhodu drži telefon ali člansko kartico pred kamero.";
             this.lblPodnavodilo.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             //
             // lblNavodilo

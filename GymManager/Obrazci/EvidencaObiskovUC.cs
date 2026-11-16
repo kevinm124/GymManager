@@ -83,8 +83,40 @@ namespace GymManager.Obrazci
                 return;
 
             e.SuppressKeyPress = true; // brez "pisk" zvoka
+
+            // Je to QR koda člana? (USB čitalec kodo "natipka" in pritisne Enter)
+            ClanPregled poKodi = PoisciPoQrKodi(txtIskanje.Text);
+            if (poKodi != null)
+            {
+                IzberiClana(poKodi);
+                return;
+            }
+
             if (dgvZadetki.Rows.Count > 0)
                 IzberiClana(dgvZadetki.Rows[0].Tag as ClanPregled);
+        }
+
+        // Vrne člana s to QR kodo ali null (ni QR koda ali ne pripada članu)
+        private ClanPregled PoisciPoQrKodi(string koda)
+        {
+            try
+            {
+                Uporabnik uporabnik = UporabnikiBaza.PoisciPoQrKodi(koda);
+                if (uporabnik == null || uporabnik.Vloga != Pravice.Clan)
+                    return null;
+
+                // Za prikaz rabimo ClanPregled (s stanjem članarine), zato ga poiščemo po e-mailu
+                foreach (ClanPregled c in ClaniBaza.PreberiClane(uporabnik.Email, ClaniBaza.FilterVsi))
+                {
+                    if (c.Id == uporabnik.Id)
+                        return c;
+                }
+            }
+            catch (Exception ex)
+            {
+                Sporocilo.Napaka(Jezik.T("Napaka pri branju iz baze:") + "\n" + ex.Message);
+            }
+            return null;
         }
 
         private void dgvZadetki_CellClick(object sender, DataGridViewCellEventArgs e)

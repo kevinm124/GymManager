@@ -330,7 +330,7 @@ namespace GymManager.Pomocniki
             { "Ali res želite odjaviti člana {0} z vadbe?", "Do you really want to cancel the booking of {0}?" },
             // ===== Faza 6: obiski =====
             { "Poišči člana", "Find a member" },
-            { "Vpiši ime, e-mail ali ID člana. Enter izbere prvega zadetka.", "Type a member's name, e-mail or ID. Enter selects the first match." },
+            { "Vpiši ime, e-mail ali ID člana ali skeniraj QR kodo. Enter izbere prvega zadetka.", "Type a member's name, e-mail or ID, or scan the QR code. Enter selects the first match." },
             { "Poišči člana, da vidiš, ali lahko vstopi.", "Find a member to see whether they may enter." },
             { "Prihod", "Check in" },
             { "Odhod", "Check out" },
@@ -397,7 +397,7 @@ namespace GymManager.Pomocniki
             { "Kiosk način (QR vhod)", "Kiosk mode (QR entry)" },
             { "Zagnati kiosk način? Člani se bodo prijavljali sami s QR kodo. Za izhod pritisni Esc in vpiši geslo zaposlenega.", "Start kiosk mode? Members will check in by themselves with their QR code. To exit, press Esc and enter a staff password." },
             { "Pokaži svojo QR kodo", "Show your QR code" },
-            { "Drži telefon ali člansko kartico pred kamero.", "Hold your phone or membership card in front of the camera." },
+            { "Ob prihodu in ob odhodu drži telefon ali člansko kartico pred kamero.", "When you arrive and when you leave, hold your phone or membership card in front of the camera." },
             { "Ročni vnos kode ali USB čitalec (Enter):", "Enter code manually or use a USB scanner (Enter):" },
             { "Vnesi", "Enter" },
             { "Esc – izhod iz kiosk načina", "Esc – exit kiosk mode" },
@@ -413,6 +413,10 @@ namespace GymManager.Pomocniki
             { "Vpiši geslo receptorja ali administratorja.", "Enter a receptionist or administrator password." },
             { "Potrdi", "Confirm" },
             { "Napačno geslo.", "Wrong password." },
+            { "Že si v fitnesu", "You are already in the gym" },
+            { "Prihod ob {0}. Ob odhodu znova pokaži kodo.", "Checked in at {0}. Show the code again when you leave." },
+            { "Nasvidenje, {0}!", "Goodbye, {0}!" },
+            { "V fitnesu si bil {0}. Se vidimo!", "You were in the gym for {0}. See you!" },
 
             // Faza 14: prijava s telefonom
             { "Prijava s telefonom (QR)", "Sign in with phone (QR)" },

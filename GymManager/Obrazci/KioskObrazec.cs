@@ -12,11 +12,14 @@ namespace GymManager.Obrazci
     // Kiosk način: okno čez cel zaslon za računalnik pri vhodu.
     //   - slika s spletne kamere (AForge), na njej sproti iščemo QR kodo (ZXing)
     //   - ko je koda prebrana: ista pravila kot ročni prihod (Vstop.PreveriVstop)
+    //   - če je član že v fitnesu, ista koda zabeleži odhod ("Nasvidenje, Ana!")
     //   - 3 sekunde velik rezultat (zeleno "Dobrodošel, Ana!" ali rdeče z razlogom), nato spet čakanje
     //   - ročni vnos kode: deluje tudi z USB čitalcem, ki kodo "natipka" kot tipkovnica in pritisne Enter
     //   - izhod (Esc) samo z geslom receptorja ali administratorja
     public partial class KioskObrazec : Form
     {
+        private const int MinutDoOdhoda = 2;   // odhod je mogoč najprej 2 minuti po prihodu
+
         private VideoCaptureDevice kamera;
         private DateTime zadnjeBranje = DateTime.MinValue;   // kdaj smo nazadnje poskusili prebrati sliko
         private bool beremo = false;                         // trenutno dekodiramo (ne začnemo drugega)
@@ -189,6 +192,14 @@ namespace GymManager.Obrazci
                     return;
                 }
 
+                // Če je član že v fitnesu, pomeni skeniranje ODHOD
+                Obisk odprt = ObiskiBaza.OdprtObisk(clan.Id);
+                if (odprt != null)
+                {
+                    ObdelajOdhod(clan, odprt);
+                    return;
+                }
+
                 // Ista pravila kot pri ročnem prihodu na recepciji
                 string razlog = Vstop.PreveriVstop(clan.Id);
                 if (razlog == null)
@@ -206,6 +217,23 @@ namespace GymManager.Obrazci
             {
                 PrikaziRezultat(false, Jezik.T("Napaka"), ex.Message, null);
             }
+        }
+
+        // Odhod: zapremo obisk in povemo, koliko časa je bil član v fitnesu.
+        // Če je prišel pred manj kot MinutDoOdhoda minutami, odhoda NE zabeležimo –
+        // verjetno je samo predolgo držal telefon pred kamero (sicer bi ga takoj "odjavili").
+        private void ObdelajOdhod(Uporabnik clan, Obisk odprt)
+        {
+            if ((DateTime.Now - odprt.Prihod).TotalMinutes < MinutDoOdhoda)
+            {
+                PrikaziRezultat(true, Jezik.T("Že si v fitnesu"),
+                    Jezik.T("Prihod ob {0}. Ob odhodu znova pokaži kodo.", Oblika.Ura(odprt.Prihod)), clan);
+                return;
+            }
+
+            ObiskiBaza.ZabeleziOdhod(odprt.Id);
+            PrikaziRezultat(true, Jezik.T("Nasvidenje, {0}!", clan.Ime),
+                Jezik.T("V fitnesu si bil {0}. Se vidimo!", odprt.TrajanjeBesedilo), clan);
         }
 
         // Velik rezultat za 3 sekunde, nato spet "Pokaži svojo QR kodo"
