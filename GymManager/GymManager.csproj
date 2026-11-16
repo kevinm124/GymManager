@@ -48,6 +48,9 @@
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119.0" />
+    <PackageReference Include="QRCoder" Version="1.4.3" />
+    <PackageReference Include="ZXing.Net" Version="0.16.9" />
+    <PackageReference Include="AForge.Video.DirectShow" Version="2.2.5" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Baza\PovezavaBaze.cs" />
@@ -123,6 +126,8 @@
     <Compile Include="Modeli\Obisk.cs" />
     <Compile Include="Baza\ObiskiBaza.cs" />
     <Compile Include="Pomocniki\Vstop.cs" />
+    <Compile Include="Pomocniki\QrPomocnik.cs" />
+    <Compile Include="Pomocniki\ClanskaKartica.cs" />
     <Compile Include="Obrazci\EvidencaObiskovUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -140,6 +145,30 @@
     </Compile>
     <Compile Include="Obrazci\ZgodovinaObiskovObrazec.Designer.cs">
       <DependentUpon>ZgodovinaObiskovObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\GesloObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\GesloObrazec.Designer.cs">
+      <DependentUpon>GesloObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\KioskObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\KioskObrazec.Designer.cs">
+      <DependentUpon>KioskObrazec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modeli\PrijavniZeton.cs" />
+    <Compile Include="Baza\PrijavaTelefonBaza.cs" />
+    <Compile Include="Pomocniki\PrijavaSTelefonomServis.cs" />
+    <Compile Include="Pomocniki\MrezaPomocnik.cs" />
+    <Compile Include="Pomocniki\SpletniStreznik.cs" />
+    <Compile Include="Pomocniki\MobilneStrani.cs" />
+    <Compile Include="Obrazci\TelefonPrijavaObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\TelefonPrijavaObrazec.Designer.cs">
+      <DependentUpon>TelefonPrijavaObrazec.cs</DependentUpon>
     </Compile>
     <Compile Include="Pomocniki\PrijavaNaVadbo.cs" />
     <Compile Include="Obrazci\MojeVadbeUC.cs">

@@ -64,5 +64,19 @@ namespace GymManager.Obrazci
                 Sporocilo.Napaka(Jezik.T("Napaka pri branju iz baze:") + "\n" + ex.Message);
             }
         }
+
+        // Prijava s telefonom: okno s QR kodo. Ko telefon potrdi prijavo, prijavimo tega uporabnika
+        // (isti potek kot pri navadni prijavi).
+        private void btnTelefon_Click(object sender, EventArgs e)
+        {
+            using (TelefonPrijavaObrazec okno = new TelefonPrijavaObrazec())
+            {
+                if (okno.ShowDialog(this) != DialogResult.OK)
+                    return;
+
+                Seja.Prijavi(okno.Prijavljen);
+                ZakljuciPrijavo();
+            }
+        }
     }
 }

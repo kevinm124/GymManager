@@ -147,10 +147,7 @@ namespace GymManager.Baza
             }
         }
 
-        // TODO (Kevin): Vpiši odhod: obisku z id-jem obiskId nastavi stolpec "odhod" na trenutni čas.
-        //   Ogrodje (odstrani "//" in dopolni ___):
-
-
+        // Vpiše odhod: obisku nastavi čas odhoda na trenutni datum in uro
         public static void ZabeleziOdhod(int obiskId)
         {
 

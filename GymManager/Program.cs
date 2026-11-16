@@ -35,6 +35,9 @@ namespace GymManager
             // Program se začne z začetnim zaslonom za goste (landing page).
             // Prijava in registracija se odpreta z gumbi na njem.
             Application.Run(new ZacetniObrazec());
+
+            // Strežnik za prijavo s telefonom (če je bil zagnan) ustavimo ob zaprtju programa
+            SpletniStreznik.Ustavi();
         }
     }
 }

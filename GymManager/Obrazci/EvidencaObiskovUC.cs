@@ -298,5 +298,18 @@ namespace GymManager.Obrazci
                 obrazec.ShowDialog(FindForm());
             }
         }
+
+        // Odpre kiosk čez cel zaslon. Ko ga zaposleni zapre z geslom, osvežimo seznam prisotnih.
+        private void btnKiosk_Click(object sender, EventArgs e)
+        {
+            if (!Sporocilo.Vprasaj(Jezik.T("Zagnati kiosk način? Člani se bodo prijavljali sami s QR kodo. Za izhod pritisni Esc in vpiši geslo zaposlenega.")))
+                return;
+
+            using (KioskObrazec kiosk = new KioskObrazec())
+            {
+                kiosk.ShowDialog(FindForm());
+            }
+            NaloziPrisotne();
+        }
     }
 }

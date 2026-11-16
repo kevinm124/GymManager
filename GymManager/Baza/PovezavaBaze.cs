@@ -188,6 +188,19 @@ namespace GymManager.Baza
                         FOREIGN KEY (uporabnik_id) REFERENCES uporabniki(id)
                     );
 
+                    -- Telefoni, ki si zapomnijo prijavo (prijava s telefonom brez gesla, kot pri Discordu).
+                    -- Shranimo samo SHA-256 hash žetona naprave, ne žetona samega.
+                    CREATE TABLE IF NOT EXISTS naprave (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        uporabnik_id INTEGER NOT NULL,
+                        zeton_hash TEXT NOT NULL UNIQUE,
+                        ime TEXT,
+                        ustvarjena TEXT NOT NULL,
+                        zadnja_uporaba TEXT,
+                        velja_do TEXT NOT NULL,
+                        FOREIGN KEY (uporabnik_id) REFERENCES uporabniki(id)
+                    );
+
                     -- Nastavitve so shranjene kot pari ključ -> vrednost (kot v CarRental)
                     CREATE TABLE IF NOT EXISTS nastavitve (
                         kljuc TEXT PRIMARY KEY,

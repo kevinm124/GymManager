@@ -11,6 +11,8 @@ namespace GymManager.Obrazci
     // kartica, če članarina čaka na plačilo, kupljeno podaljšanje in zgodovina.
     public partial class MojaClanarinaUC : UserControl
     {
+        private double delez = 0;   // kolikšen del članarine je še ostal (za vrstico napredka)
+
         public MojaClanarinaUC()
         {
             InitializeComponent();
@@ -20,6 +22,7 @@ namespace GymManager.Obrazci
             try
             {
                 Nalozi();
+                picQr.Image = QrPomocnik.UstvariQr(Seja.Uporabnik.QrKoda, 10);
             }
             catch (Exception ex)
             {
@@ -83,7 +86,7 @@ namespace GymManager.Obrazci
                 lblPreostalo.Tag = kmalu ? "opozorilo" : null;
 
                 // Vrstica napredka: kolikšen del obdobja je še ostal
-                double delez = (double)(preostalo + 1) / Math.Max(1, trenutna.TrajanjeDni);
+                delez = (double)(preostalo + 1) / Math.Max(1, trenutna.TrajanjeDni);
                 delez = Math.Max(0, Math.Min(1, delez));
                 pnlNapredek.Width = (int)(pnlNapredekOzadje.Width * delez);
                 pnlNapredek.BackColor = kmalu ? Tema.Opozorilo : Tema.Poudarek;
@@ -124,6 +127,46 @@ namespace GymManager.Obrazci
                     c.Status);
                 dgvZgodovina.Rows[indeks].Tag = c;
             }
+        }
+
+        // Na ožjem zaslonu se leve kartice zožijo, da QR kartica desno ostane vidna
+        private void MojaClanarinaUC_Resize(object sender, EventArgs e)
+        {
+            int sirina = Math.Max(420, Math.Min(700, Width - pnlQr.Width - 16));
+
+            pnlTrenutna.Width = sirina;
+            pnlCakajoca.Width = sirina;
+            pnlZgodovina.Width = sirina;
+            dgvZgodovina.Width = sirina - 24;
+            pnlNapredekOzadje.Width = sirina - 44;
+            pnlNapredek.Width = (int)(pnlNapredekOzadje.Width * delez);
+            lblStatus.Left = sirina - 20 - lblStatus.Width;
+            pnlQr.Left = sirina + 16;
+        }
+
+        // Shrani QR kodo kot PNG (npr. da si jo član pošlje na telefon in pokaže ob vhodu)
+        private void btnShraniQr_Click(object sender, EventArgs e)
+        {
+            sfdQr.FileName = "GymManager-QR-" + Seja.Uporabnik.Ime + ".png";
+            if (sfdQr.ShowDialog(FindForm()) != DialogResult.OK)
+                return;
+
+            try
+            {
+                // Večja slika za shranjevanje (ostrejša na telefonu)
+                using (System.Drawing.Bitmap velika = QrPomocnik.UstvariQr(Seja.Uporabnik.QrKoda, 20))
+                    velika.Save(sfdQr.FileName, System.Drawing.Imaging.ImageFormat.Png);
+                Sporocilo.Info(Jezik.T("QR koda je shranjena."));
+            }
+            catch (Exception ex)
+            {
+                Sporocilo.Napaka(Jezik.T("Napaka pri shranjevanju:") + "\n" + ex.Message);
+            }
+        }
+
+        private void btnNatisniKartico_Click(object sender, EventArgs e)
+        {
+            ClanskaKartica.Natisni(Seja.Uporabnik, FindForm());
         }
 
         private void dgvZgodovina_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

@@ -28,6 +28,13 @@ namespace GymManager.Obrazci
         /// </summary>
         private void InitializeComponent()
         {
+            this.pnlQr = new GymManager.Kontrole.ZaobljenPanel();
+            this.lblQrNaslov = new System.Windows.Forms.Label();
+            this.lblQrOpis = new System.Windows.Forms.Label();
+            this.picQr = new System.Windows.Forms.PictureBox();
+            this.btnShraniQr = new GymManager.Kontrole.ZeleniGumb();
+            this.btnNatisniKartico = new GymManager.Kontrole.ZeleniGumb();
+            this.sfdQr = new System.Windows.Forms.SaveFileDialog();
             this.pnlTrenutna = new GymManager.Kontrole.ZaobljenPanel();
             this.lblPodaljsanje = new System.Windows.Forms.Label();
             this.pnlNapredekOzadje = new System.Windows.Forms.Panel();
@@ -259,6 +266,83 @@ namespace GymManager.Obrazci
             this.colStatus.Name = "colStatus";
             this.colStatus.ReadOnly = true;
             //
+            // pnlQr
+            //
+            this.pnlQr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(24)))));
+            this.pnlQr.Controls.Add(this.lblQrNaslov);
+            this.pnlQr.Controls.Add(this.lblQrOpis);
+            this.pnlQr.Controls.Add(this.picQr);
+            this.pnlQr.Controls.Add(this.btnShraniQr);
+            this.pnlQr.Controls.Add(this.btnNatisniKartico);
+            this.pnlQr.Location = new System.Drawing.Point(716, 0);
+            this.pnlQr.Name = "pnlQr";
+            this.pnlQr.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlQr.Polmer = 14;
+            this.pnlQr.Size = new System.Drawing.Size(284, 448);
+            this.pnlQr.TabIndex = 4;
+            //
+            // lblQrNaslov
+            //
+            this.lblQrNaslov.AutoSize = true;
+            this.lblQrNaslov.Location = new System.Drawing.Point(20, 18);
+            this.lblQrNaslov.Name = "lblQrNaslov";
+            this.lblQrNaslov.Size = new System.Drawing.Size(110, 19);
+            this.lblQrNaslov.TabIndex = 0;
+            this.lblQrNaslov.Tag = "podnaslov";
+            this.lblQrNaslov.Text = "Moja QR koda";
+            //
+            // lblQrOpis
+            //
+            this.lblQrOpis.AutoSize = true;
+            this.lblQrOpis.Location = new System.Drawing.Point(20, 50);
+            this.lblQrOpis.MaximumSize = new System.Drawing.Size(244, 0);
+            this.lblQrOpis.Name = "lblQrOpis";
+            this.lblQrOpis.Size = new System.Drawing.Size(240, 38);
+            this.lblQrOpis.TabIndex = 1;
+            this.lblQrOpis.Tag = "sekundarno";
+            this.lblQrOpis.Text = "Pokaži jo ob vhodu. Kamera jo prebere in te vpiše.";
+            //
+            // picQr
+            //
+            this.picQr.BackColor = System.Drawing.Color.White;
+            this.picQr.Location = new System.Drawing.Point(32, 100);
+            this.picQr.Name = "picQr";
+            this.picQr.Size = new System.Drawing.Size(220, 220);
+            this.picQr.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picQr.TabIndex = 2;
+            this.picQr.TabStop = false;
+            //
+            // btnShraniQr
+            //
+            this.btnShraniQr.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnShraniQr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnShraniQr.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnShraniQr.Location = new System.Drawing.Point(20, 338);
+            this.btnShraniQr.Name = "btnShraniQr";
+            this.btnShraniQr.Sekundarni = true;
+            this.btnShraniQr.Size = new System.Drawing.Size(244, 40);
+            this.btnShraniQr.TabIndex = 3;
+            this.btnShraniQr.Text = "Shrani kot sliko";
+            this.btnShraniQr.Click += new System.EventHandler(this.btnShraniQr_Click);
+            //
+            // btnNatisniKartico
+            //
+            this.btnNatisniKartico.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnNatisniKartico.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNatisniKartico.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnNatisniKartico.Location = new System.Drawing.Point(20, 388);
+            this.btnNatisniKartico.Name = "btnNatisniKartico";
+            this.btnNatisniKartico.Sekundarni = true;
+            this.btnNatisniKartico.Size = new System.Drawing.Size(244, 40);
+            this.btnNatisniKartico.TabIndex = 4;
+            this.btnNatisniKartico.Text = "Natisni člansko kartico";
+            this.btnNatisniKartico.Click += new System.EventHandler(this.btnNatisniKartico_Click);
+            //
+            // sfdQr
+            //
+            this.sfdQr.DefaultExt = "png";
+            this.sfdQr.Filter = "PNG|*.png";
+            //
             // MojaClanarinaUC
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
@@ -268,9 +352,11 @@ namespace GymManager.Obrazci
             this.Controls.Add(this.lblZgodovina);
             this.Controls.Add(this.pnlCakajoca);
             this.Controls.Add(this.pnlTrenutna);
+            this.Controls.Add(this.pnlQr);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(236)))));
             this.Name = "MojaClanarinaUC";
+            this.Resize += new System.EventHandler(this.MojaClanarinaUC_Resize);
             this.Size = new System.Drawing.Size(1000, 640);
             this.pnlTrenutna.ResumeLayout(false);
             this.pnlTrenutna.PerformLayout();
@@ -287,6 +373,13 @@ namespace GymManager.Obrazci
         #endregion
 
         private GymManager.Kontrole.ZaobljenPanel pnlTrenutna;
+        private GymManager.Kontrole.ZaobljenPanel pnlQr;
+        private System.Windows.Forms.Label lblQrNaslov;
+        private System.Windows.Forms.Label lblQrOpis;
+        private System.Windows.Forms.PictureBox picQr;
+        private GymManager.Kontrole.ZeleniGumb btnShraniQr;
+        private GymManager.Kontrole.ZeleniGumb btnNatisniKartico;
+        private System.Windows.Forms.SaveFileDialog sfdQr;
         private System.Windows.Forms.Label lblTrenutnaNaslov;
         private System.Windows.Forms.Label lblVrsta;
         private System.Windows.Forms.Label lblStatus;

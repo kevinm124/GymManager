@@ -1,8 +1,9 @@
+using GymManager.Modeli;
+using GymManager.Pomocniki;
 using System;
 using System.Collections.Generic;
 using System.Data.SQLite;
-using GymManager.Modeli;
-using GymManager.Pomocniki;
+using static QRCoder.PayloadGenerator;
 
 namespace GymManager.Baza
 {
@@ -127,6 +128,26 @@ namespace GymManager.Baza
                 using (var ukaz = new SQLiteCommand("SELECT * FROM uporabniki WHERE id = @id", povezava))
                 {
                     ukaz.Parameters.AddWithValue("@id", id);
+                    using (var bralec = ukaz.ExecuteReader())
+                    {
+                        if (bralec.Read())
+                            return PreberiUporabnika(bralec);
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Poišče uporabnika po QR kodi (kiosk). Koda se mora ujemati točno. Če je ni, vrne null.
+        public static Uporabnik PoisciPoQrKodi(string koda)
+        {
+            using (var povezava = PovezavaBaze.PridobiPovezavo())
+            {
+                povezava.Open();
+                string sql = "SELECT * FROM uporabniki WHERE qr_koda = @koda";
+                using (var ukaz = new SQLiteCommand(sql, povezava))
+                {
+                    ukaz.Parameters.AddWithValue("@koda", koda.Trim());
                     using (var bralec = ukaz.ExecuteReader())
                     {
                         if (bralec.Read())

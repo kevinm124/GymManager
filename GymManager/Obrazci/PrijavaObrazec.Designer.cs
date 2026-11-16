@@ -31,6 +31,7 @@ namespace GymManager.Obrazci
             this.pnlKartica = new GymManager.Kontrole.ZaobljenPanel();
             this.lblNamig = new System.Windows.Forms.Label();
             this.btnPrijava = new GymManager.Kontrole.ZeleniGumb();
+            this.btnTelefon = new GymManager.Kontrole.ZeleniGumb();
             this.txtGeslo = new System.Windows.Forms.TextBox();
             this.lblGeslo = new System.Windows.Forms.Label();
             this.txtEmail = new System.Windows.Forms.TextBox();
@@ -45,6 +46,7 @@ namespace GymManager.Obrazci
             this.pnlKartica.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(24)))));
             this.pnlKartica.Controls.Add(this.lblNamig);
             this.pnlKartica.Controls.Add(this.btnPrijava);
+            this.pnlKartica.Controls.Add(this.btnTelefon);
             this.pnlKartica.Controls.Add(this.txtGeslo);
             this.pnlKartica.Controls.Add(this.lblGeslo);
             this.pnlKartica.Controls.Add(this.txtEmail);
@@ -61,7 +63,7 @@ namespace GymManager.Obrazci
             // lblNamig
             // 
             this.lblNamig.AutoSize = true;
-            this.lblNamig.Location = new System.Drawing.Point(30, 360);
+            this.lblNamig.Location = new System.Drawing.Point(30, 410);
             this.lblNamig.Name = "lblNamig";
             this.lblNamig.Size = new System.Drawing.Size(174, 19);
             this.lblNamig.TabIndex = 7;
@@ -82,6 +84,19 @@ namespace GymManager.Obrazci
             this.btnPrijava.Text = "Prijava";
             this.btnPrijava.UseVisualStyleBackColor = true;
             this.btnPrijava.Click += new System.EventHandler(this.btnPrijava_Click);
+            //
+            // btnTelefon
+            //
+            this.btnTelefon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTelefon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTelefon.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnTelefon.Location = new System.Drawing.Point(30, 346);
+            this.btnTelefon.Name = "btnTelefon";
+            this.btnTelefon.Sekundarni = true;
+            this.btnTelefon.Size = new System.Drawing.Size(320, 44);
+            this.btnTelefon.TabIndex = 7;
+            this.btnTelefon.Text = "Prijava s telefonom (QR)";
+            this.btnTelefon.Click += new System.EventHandler(this.btnTelefon_Click);
             // 
             // txtGeslo
             // 
@@ -165,6 +180,7 @@ namespace GymManager.Obrazci
         private Kontrole.ZaobljenPanel pnlKartica;
         private System.Windows.Forms.Label lblNaslov;
         private Kontrole.ZeleniGumb btnPrijava;
+        private Kontrole.ZeleniGumb btnTelefon;
         private System.Windows.Forms.TextBox txtGeslo;
         private System.Windows.Forms.Label lblGeslo;
         private System.Windows.Forms.TextBox txtEmail;

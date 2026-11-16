@@ -56,6 +56,7 @@ namespace GymManager.Obrazci
             this.colPCas = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnOdhodIzbranega = new GymManager.Kontrole.ZeleniGumb();
             this.btnZgodovina = new GymManager.Kontrole.ZeleniGumb();
+            this.btnKiosk = new GymManager.Kontrole.ZeleniGumb();
             this.pnlLevo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvZadetki)).BeginInit();
             this.pnlRezultat.SuspendLayout();
@@ -282,6 +283,7 @@ namespace GymManager.Obrazci
             this.pnlDesno.Controls.Add(this.dgvPrisotni);
             this.pnlDesno.Controls.Add(this.btnOdhodIzbranega);
             this.pnlDesno.Controls.Add(this.btnZgodovina);
+            this.pnlDesno.Controls.Add(this.btnKiosk);
             this.pnlDesno.Location = new System.Drawing.Point(656, 0);
             this.pnlDesno.Name = "pnlDesno";
             this.pnlDesno.Padding = new System.Windows.Forms.Padding(16);
@@ -329,7 +331,7 @@ namespace GymManager.Obrazci
             this.dgvPrisotni.ReadOnly = true;
             this.dgvPrisotni.RowHeadersVisible = false;
             this.dgvPrisotni.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPrisotni.Size = new System.Drawing.Size(404, 444);
+            this.dgvPrisotni.Size = new System.Drawing.Size(404, 388);
             this.dgvPrisotni.TabIndex = 2;
             this.dgvPrisotni.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPrisotni_CellDoubleClick);
             //
@@ -369,7 +371,7 @@ namespace GymManager.Obrazci
             this.btnOdhodIzbranega.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdhodIzbranega.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOdhodIzbranega.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
-            this.btnOdhodIzbranega.Location = new System.Drawing.Point(20, 520);
+            this.btnOdhodIzbranega.Location = new System.Drawing.Point(20, 464);
             this.btnOdhodIzbranega.Name = "btnOdhodIzbranega";
             this.btnOdhodIzbranega.Sekundarni = true;
             this.btnOdhodIzbranega.Size = new System.Drawing.Size(404, 44);
@@ -384,13 +386,28 @@ namespace GymManager.Obrazci
             this.btnZgodovina.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnZgodovina.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnZgodovina.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
-            this.btnZgodovina.Location = new System.Drawing.Point(20, 576);
+            this.btnZgodovina.Location = new System.Drawing.Point(20, 520);
             this.btnZgodovina.Name = "btnZgodovina";
             this.btnZgodovina.Sekundarni = true;
             this.btnZgodovina.Size = new System.Drawing.Size(404, 44);
             this.btnZgodovina.TabIndex = 4;
             this.btnZgodovina.Text = "Zgodovina obiskov";
             this.btnZgodovina.Click += new System.EventHandler(this.btnZgodovina_Click);
+            //
+            // btnKiosk
+            //
+            this.btnKiosk.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnKiosk.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnKiosk.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKiosk.Font = new System.Drawing.Font("Segoe UI Semibold", 10F);
+            this.btnKiosk.Location = new System.Drawing.Point(20, 576);
+            this.btnKiosk.Name = "btnKiosk";
+            this.btnKiosk.Sekundarni = false;
+            this.btnKiosk.Size = new System.Drawing.Size(404, 44);
+            this.btnKiosk.TabIndex = 5;
+            this.btnKiosk.Text = "Kiosk način (QR vhod)";
+            this.btnKiosk.Click += new System.EventHandler(this.btnKiosk_Click);
             //
             // EvidencaObiskovUC
             //
@@ -448,5 +465,6 @@ namespace GymManager.Obrazci
         private System.Windows.Forms.DataGridViewTextBoxColumn colPCas;
         private GymManager.Kontrole.ZeleniGumb btnOdhodIzbranega;
         private GymManager.Kontrole.ZeleniGumb btnZgodovina;
+        private GymManager.Kontrole.ZeleniGumb btnKiosk;
     }
 }
