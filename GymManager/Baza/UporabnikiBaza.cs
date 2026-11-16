@@ -295,7 +295,6 @@ namespace GymManager.Baza
                 "DELETE FROM prijave_vadbe WHERE clan_id = @id",
                 "DELETE FROM obiski WHERE clan_id = @id",
                 "DELETE FROM teza_vnosi WHERE clan_id = @id",
-                "DELETE FROM slike_napredka WHERE clan_id = @id",
                 "DELETE FROM uporabniki WHERE id = @id AND vloga = 'clan'"
             };
 

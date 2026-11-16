@@ -84,7 +84,6 @@ namespace GymManager.Pomocniki
                 case "moja_clanarina":
                 case "moje_vadbe":
                 case "moja_teza":
-                case "slike_napredka":
                 case "moji_obiski":
                     return JeClan(vloga);
 

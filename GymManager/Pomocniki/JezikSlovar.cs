@@ -78,7 +78,6 @@ namespace GymManager.Pomocniki
             { "Moja članarina", "My membership" },
             { "Vadbe", "Classes" },
             { "Moja teža", "My weight" },
-            { "Slike napredka", "Progress photos" },
             { "Obiski", "Visits" },
             { "Naslov strani", "Page title" },
             { "Ta razdelek bomo naredili v fazi {0}.", "This section will be built in phase {0}." },

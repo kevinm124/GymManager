@@ -36,7 +36,6 @@ namespace GymManager.Obrazci
             { "moja_clanarina", "Moja članarina" },
             { "moje_vadbe", "Vadbe" },
             { "moja_teza", "Moja teža" },
-            { "slike_napredka", "Slike napredka" },
             { "moji_obiski", "Obiski" }
         };
 
@@ -47,7 +46,7 @@ namespace GymManager.Obrazci
             { "obiski", 6 }, { "urnik", 5 }, { "zaposleni", 4 }, { "cenik", 4 }, { "vrste_vadb", 5 },
             { "statistika", 8 }, { "nastavitve", 9 },
             { "moj_profil", 7 }, { "moja_clanarina", 7 }, { "moje_vadbe", 5 }, { "moja_teza", 7 },
-            { "slike_napredka", 7 }, { "moji_obiski", 6 }
+            { "moji_obiski", 6 }
         };
 
         public GlavniObrazec()
@@ -139,7 +138,6 @@ namespace GymManager.Obrazci
             DodajMeni("moja_clanarina", "");
             DodajMeni("moje_vadbe", "");
             DodajMeni("moja_teza", "");
-            DodajMeni("slike_napredka", "");
             DodajMeni("moji_obiski", "");
         }
 

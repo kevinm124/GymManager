@@ -20,7 +20,7 @@ namespace GymManager.Baza
 
         public static string PotBaze => potBaze;
 
-        // Mapa za slike (profilne slike, slike napredka) poleg .exe
+        // Mapa za profilne slike poleg .exe
         public static string MapaSlik => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Slike");
 
         public static SQLiteConnection PridobiPovezavo()
@@ -163,15 +163,6 @@ namespace GymManager.Baza
                         clan_id INTEGER NOT NULL,
                         datum TEXT NOT NULL,
                         teza_kg REAL NOT NULL,
-                        opomba TEXT,
-                        FOREIGN KEY (clan_id) REFERENCES uporabniki(id)
-                    );
-
-                    CREATE TABLE IF NOT EXISTS slike_napredka (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        clan_id INTEGER NOT NULL,
-                        datum TEXT NOT NULL,
-                        pot_slike TEXT NOT NULL,
                         opomba TEXT,
                         FOREIGN KEY (clan_id) REFERENCES uporabniki(id)
                     );
