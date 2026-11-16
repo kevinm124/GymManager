@@ -170,6 +170,27 @@
     <Compile Include="Obrazci\TelefonPrijavaObrazec.Designer.cs">
       <DependentUpon>TelefonPrijavaObrazec.cs</DependentUpon>
     </Compile>
+    <Compile Include="Modeli\TezaVnos.cs" />
+    <Compile Include="Baza\TezaBaza.cs" />
+    <Compile Include="Pomocniki\TezaPravila.cs" />
+    <Compile Include="Obrazci\MojProfilUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\MojProfilUC.Designer.cs">
+      <DependentUpon>MojProfilUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\MojaTezaUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\MojaTezaUC.Designer.cs">
+      <DependentUpon>MojaTezaUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Obrazci\SpremembaGeslaObrazec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Obrazci\SpremembaGeslaObrazec.Designer.cs">
+      <DependentUpon>SpremembaGeslaObrazec.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pomocniki\PrijavaNaVadbo.cs" />
     <Compile Include="Obrazci\MojeVadbeUC.cs">
       <SubType>UserControl</SubType>

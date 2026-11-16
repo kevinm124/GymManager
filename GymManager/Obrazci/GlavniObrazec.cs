@@ -61,7 +61,7 @@ namespace GymManager.Obrazci
 
             // Zaposleni začnejo na nadzorni plošči, član na svojem profilu
             if (Pravice.JeClan(Seja.Vloga))
-                OdpriRazdelek("moja_clanarina"); // v fazi 7 bo začetna stran "moj_profil"
+                OdpriRazdelek("moj_profil");
             else
                 OdpriRazdelek("nadzorna_plosca");
 
@@ -210,6 +210,8 @@ namespace GymManager.Obrazci
                 case "moje_vadbe": return new MojeVadbeUC();
                 case "obiski": return new EvidencaObiskovUC();
                 case "moji_obiski": return new MojiObiskiUC();
+                case "moj_profil": return new MojProfilUC();
+                case "moja_teza": return new MojaTezaUC();
                 default: return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
             }
         }
