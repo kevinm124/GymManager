@@ -66,6 +66,13 @@ namespace GymManager.Pomocniki
         //   Dokler metoda vrača vedno false, demo podatki ne bodo imeli obiskov in prijav na vadbe.
         public static bool JeVeljavnaNaDan(List<Obdobje> obdobja, DateTime dan)
         {
+
+            foreach (Obdobje o in obdobja)
+            {
+                if (dan >= o.Od && dan <= o.Do)
+                    return true;
+            }
+
             return false;
         }
 

@@ -48,16 +48,21 @@ namespace GymManager.Obrazci
 
         // ===== Podatki fitnesa =====
 
-        // TODO (Kevin): Preden shraniš, preveri vnos (enako kot pri registraciji člana):
-        //   1. ime fitnesa ne sme biti prazno
-        //        if (string.IsNullOrWhiteSpace(txtIme.Text)) { Sporocilo.Opozorilo(Jezik.T("Vpiši ime fitnesa.")); return; }
-        //   2. e-mail mora vsebovati znak @
-        //        -> Jezik.T("Vpiši veljaven e-mail.")
-        //   Oba if-a dodaj NAD vrstico "try". Za 2. uporabi txtEmail.Text.Contains("___").
-        //
-        //   Preizkus: izbriši ime in klikni Shrani -> opozorilo; v e-mail vpiši "abc" -> opozorilo.
+
         private void btnShraniPodatke_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtIme.Text))
+            {
+                Sporocilo.Opozorilo(Jezik.T("Vpiši ime fitnesa."));
+                return;
+            }
+
+            if (!txtEmail.Text.Contains("@") && !txtEmail.Text.Contains("."))
+            {
+                Sporocilo.Opozorilo(Jezik.T("Vpiši veljaven e-mail."));
+                return;
+            }
+
             try
             {
                 Nastavitve.Shrani("ime_fitnesa", txtIme.Text.Trim());
