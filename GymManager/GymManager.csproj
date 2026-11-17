@@ -170,6 +170,13 @@
     <Compile Include="Obrazci\TelefonPrijavaObrazec.Designer.cs">
       <DependentUpon>TelefonPrijavaObrazec.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pomocniki\DemoPodatki.cs" />
+    <Compile Include="Obrazci\NastavitveUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Obrazci\NastavitveUC.Designer.cs">
+      <DependentUpon>NastavitveUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Baza\StatistikaBaza.cs" />
     <Compile Include="Pomocniki\GrafPomocnik.cs" />
     <Compile Include="Obrazci\NadzornaPloscaUC.cs">
