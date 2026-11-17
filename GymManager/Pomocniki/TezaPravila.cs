@@ -8,7 +8,7 @@ namespace GymManager.Pomocniki
         public const double NajmanjsaTeza = 30;
         public const double NajvecjaTeza = 300;
 
-
+        // Vrne besedilo napake ali null: teža med 30 in 300 kg, datum ne sme biti v prihodnosti
         public static string PreveriVnos(double teza, DateTime datum)
         {
             if (teza < NajmanjsaTeza || teza > NajvecjaTeza)
@@ -20,15 +20,14 @@ namespace GymManager.Pomocniki
             return null;
         }
 
- 
+        // ITM = teža v kg / (višina v metrih)^2, zaokroženo na 1 decimalko (npr. 70 kg, 175 cm -> 22,9)
         public static double IzracunajItm(double tezaKg, int visinaCm)
         {
-
-            double ITM = tezaKg / Math.Pow(visinaCm / 100.0, 2);
-
-            return Math.Round(ITM, 1);
+            double itm = tezaKg / Math.Pow(visinaCm / 100.0, 2);
+            return Math.Round(itm, 1);
         }
 
+        // Opis po mejah Svetovne zdravstvene organizacije (WHO)
         public static string OpisItm(double itm)
         {
             if (itm < 18.5)

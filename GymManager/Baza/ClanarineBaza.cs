@@ -455,10 +455,8 @@ namespace GymManager.Baza
             }
         }
 
-        //   Vse članarine s statusom 'aktivna', ki jim je datum_do PRED današnjim dnem, označi kot 'potekla'.
-
-        //   Preizkus: v DB Browserju nastavi neki aktivni članarini datum_do na včeraj
-        //   (npr. 2026-11-14 00:00:00), zaženi program -> v seznamu članov ima status "Potekla".
+        // Vse aktivne članarine, ki jim je datum_do PRED današnjim dnem, označi kot "potekla".
+        // Kliče se ob vsakem zagonu programa (Program.cs). Vrne število spremenjenih članarin.
         public static int PosodobiPotekle()
         {
             using (var povezava = PovezavaBaze.PridobiPovezavo()) {

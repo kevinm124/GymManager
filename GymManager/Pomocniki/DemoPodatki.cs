@@ -49,24 +49,10 @@ namespace GymManager.Pomocniki
         // Ure prihodov: večer je najbolj poln, zato se 17, 18 in 19 ponovijo
         private static readonly int[] UrePrihodov = { 6, 7, 7, 8, 9, 11, 12, 12, 15, 16, 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 21 };
 
-        // TODO (Kevin): Ali ima član na ta dan veljavno članarino?
-        //   Član ima seznam obdobij (vsaka plačana članarina je eno obdobje od Od do Do, oba dneva vključena).
-        //   Vrni true, če "dan" leži v KATEREM KOLI obdobju, sicer false.
-        //   Uporabi se, da demo član pride v fitnes samo na dneve, ko ima veljavno članarino.
-        //
-        //   Ogrodje:
-        //       foreach (Obdobje o in obdobja)
-        //       {
-        //           if (dan >= ___ && dan <= ___)
-        //               return ___;
-        //       }
-        //       return ___;
-        //
-        //   POZOR: to napiši, PREDEN v Nastavitvah klikneš "Naloži demo podatke".
-        //   Dokler metoda vrača vedno false, demo podatki ne bodo imeli obiskov in prijav na vadbe.
+        // Ali ima član na ta dan veljavno članarino? (dan leži v katerem koli obdobju, oba konca vključena)
+        // Demo član pride v fitnes in se prijavi na vadbo samo na dneve z veljavno članarino.
         public static bool JeVeljavnaNaDan(List<Obdobje> obdobja, DateTime dan)
         {
-
             foreach (Obdobje o in obdobja)
             {
                 if (dan >= o.Od && dan <= o.Do)
@@ -196,7 +182,7 @@ namespace GymManager.Pomocniki
                             DateTime zacetek = dan.AddHours(ure[s]);
                             DateTime konec = zacetek.AddMinutes(vrsta.TrajanjeMin);
 
-                            // Če je dvorana ob tem času že zasedena (npr. s Kevinovim terminom), termin izpustimo
+                            // Če je dvorana ob tem času že zasedena (npr. z ročno dodanim terminom), termin izpustimo
                             if (Skalar(povezava, transakcija,
                                     "SELECT COUNT(*) FROM termini_vadb WHERE dvorana = @p0 AND odpovedan = 0 AND zacetek < @p1 AND konec > @p2",
                                     dvorane[s], Oblika.ZaBazo(konec), Oblika.ZaBazo(zacetek)) > 0)

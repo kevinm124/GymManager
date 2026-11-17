@@ -48,7 +48,7 @@ namespace GymManager.Obrazci
 
         // ===== Podatki fitnesa =====
 
-
+        // Ime ne sme biti prazno, e-mail mora imeti @ in piko
         private void btnShraniPodatke_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtIme.Text))
@@ -57,7 +57,7 @@ namespace GymManager.Obrazci
                 return;
             }
 
-            if (!txtEmail.Text.Contains("@") && !txtEmail.Text.Contains("."))
+            if (!txtEmail.Text.Contains("@") || !txtEmail.Text.Contains("."))
             {
                 Sporocilo.Opozorilo(Jezik.T("Vpiši veljaven e-mail."));
                 return;
