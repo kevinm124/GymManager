@@ -212,6 +212,8 @@ namespace GymManager.Obrazci
                 case "moji_obiski": return new MojiObiskiUC();
                 case "moj_profil": return new MojProfilUC();
                 case "moja_teza": return new MojaTezaUC();
+                case "nadzorna_plosca": return new NadzornaPloscaUC();
+                case "statistika": return new StatistikaUC();
                 default: return new RazdelekVPripravi(nasloviRazdelkov[razdelek], fazeRazdelkov[razdelek]);
             }
         }

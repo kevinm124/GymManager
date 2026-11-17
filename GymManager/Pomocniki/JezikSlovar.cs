@@ -414,6 +414,24 @@ namespace GymManager.Pomocniki
             { "Napačno geslo.", "Wrong password." },
             { "Že si v fitnesu", "You are already in the gym" },
 
+            // Faza 8: nadzorna plošča in statistika
+            { "Aktivni člani", "Active members" },
+            { "Čaka na plačilo: {0}", "Awaiting payment: {0}" },
+            { "Zdaj v fitnesu", "In the gym now" },
+            { "Danes obiskov: {0}", "Visits today: {0}" },
+            { "Prihodki ta mesec", "Revenue this month" },
+            { "Obiski zadnjih 14 dni", "Visits in the last 14 days" },
+            { "Danes na urniku", "Today's schedule" },
+            { "Mesta", "Spots" },
+            { "Danes ni vadb.", "No classes today." },
+            { "Kmalu potečejo", "Expiring soon" },
+            { "Poteče", "Expires" },
+            { "Ni takih članarin.", "No such memberships." },
+            { "Prihodki po mesecih (zadnjih 6 mesecev)", "Revenue by month (last 6 months)" },
+            { "Prihodi po urah (zadnjih 30 dni)", "Check-ins by hour (last 30 days)" },
+            { "Prodane članarine letos", "Memberships sold this year" },
+            { "Letos še ni prodanih članarin.", "No memberships sold this year yet." },
+
             // Faza 7: profil in teža
             { "Član od {0}", "Member since {0}" },
             { "Spremeni sliko", "Change photo" },
