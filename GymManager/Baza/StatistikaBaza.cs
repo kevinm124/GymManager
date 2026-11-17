@@ -49,24 +49,26 @@ namespace GymManager.Baza
             }
         }
 
-        // Vsota vseh plačil v obdobju [od, do) – "do" ni vključen.
-        //   Tabela placila ima stolpca "znesek" in "datum".
-
+        // Prihodki obdobja [od, do): plačila članarin, ki se v tem obdobju ZAČNEJO (datum_od).
+        // Tako kupljeno podaljšanje (plačano danes, velja od naslednjega meseca) šteje v naslednji mesec.
+        // Datum začetka je v tabeli clanarine, znesek v tabeli placila, zato ju povežemo z JOIN.
         public static double Prihodki(DateTime od, DateTime @do)
         {
+            string sql = @"SELECT IFNULL(SUM(p.znesek), 0)
+                           FROM placila p
+                           JOIN clanarine c ON c.id = p.clanarina_id
+                           WHERE c.datum_od >= @od AND c.datum_od < @do";
+
             using (var povezava = PovezavaBaze.PridobiPovezavo())
             {
                 povezava.Open();
-                using (var ukaz = new SQLiteCommand("SELECT IFNULL(SUM(znesek), 0) FROM placila WHERE datum >= @od AND datum < @do", povezava))
+                using (var ukaz = new SQLiteCommand(sql, povezava))
                 {
                     ukaz.Parameters.AddWithValue("@od", Oblika.ZaBazo(od));
                     ukaz.Parameters.AddWithValue("@do", Oblika.ZaBazo(@do));
                     return Convert.ToDouble(ukaz.ExecuteScalar());
                 }
             }
-
-
-            return 0;
         }
 
         // Obiski po dnevih: ključ = dan, vrednost = število obiskov.
@@ -122,12 +124,14 @@ namespace GymManager.Baza
             return ure;
         }
 
-        // Prihodki po mesecih: ključ = "2026-11", vrednost = vsota plačil v tem mesecu
+        // Prihodki po mesecih: ključ = "2026-11", vrednost = vsota plačil članarin, ki se začnejo v tem mesecu
+        // (isto pravilo kot Prihodki zgoraj, da se graf in kartica na nadzorni plošči ujemata)
         public static Dictionary<string, double> PrihodkiPoMesecih(DateTime od, DateTime @do)
         {
-            string sql = @"SELECT substr(datum, 1, 7) AS mesec, SUM(znesek) AS vsota
-                           FROM placila
-                           WHERE datum >= @od AND datum < @do
+            string sql = @"SELECT substr(c.datum_od, 1, 7) AS mesec, SUM(p.znesek) AS vsota
+                           FROM placila p
+                           JOIN clanarine c ON c.id = p.clanarina_id
+                           WHERE c.datum_od >= @od AND c.datum_od < @do
                            GROUP BY mesec";
             Dictionary<string, double> rezultat = new Dictionary<string, double>();
 
