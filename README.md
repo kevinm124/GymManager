@@ -1,119 +1,112 @@
-# 🏋️ GymManager
+# GymManager
 
-> A desktop application for running a fitness centre – members, memberships, group classes, check-ins with QR codes and sign-in with your phone. Built with C# Windows Forms and SQLite.
+A desktop application for running a fitness centre: members, memberships and payments, group classes, check-ins with QR codes and signing in with a phone. Built with C# Windows Forms and SQLite.
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=.net&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET_Framework_4.8-512BD4?style=for-the-badge&logo=.net&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-## 📋 About
+## About
 
-GymManager is a Windows Forms desktop application for managing a gym: a public start page for visitors, online registration, memberships and payments, a weekly class schedule with bookings, visit tracking and statistics.
+GymManager covers the whole daily routine of a gym in one program. Visitors see a start page with the gym's offer, price list and class schedule and can register on their own. Receptionists sell and extend memberships, confirm payments and check members in and out. Members see their membership, book group classes and keep a weight log. The admin manages staff, prices, class types and settings and follows the business in a statistics view.
 
-Its two special features are a **self-service QR kiosk** at the entrance (members check in and out by showing their QR code to a webcam) and **sign-in with your phone** – scan a QR code on the computer and confirm the sign-in on your phone, similar to Discord or WhatsApp Web.
+Two features go beyond a typical school project:
 
-It was developed as a school project for the **Programming 2** course.
+- **QR kiosk.** Every member has a personal QR code. A full-screen kiosk at the entrance reads it with a webcam and records the arrival or the departure on its own.
+- **Signing in with a phone.** The sign-in window shows a QR code; the user scans it with a phone and confirms the sign-in there, similar to Discord or WhatsApp Web.
 
-The app has three roles – **admin**, **receptionist** and **member** – and the menu adapts to the signed-in user. The whole interface can be switched between **Slovenian and English** at any time, in a **dark or light** theme.
+The app has three roles (admin, receptionist and member), and the menu adapts to the signed-in user. The interface can be switched between Slovenian and English at any time and comes in a dark and a light theme.
 
----
+The project was developed for the Programming 2 course.
 
-## ✨ Features
+## Features
 
-### 🌐 For visitors
+### Visitors
+- Start page with an intro, about us, services, the price list and this week's class schedule. All texts are editable by the admin in both languages.
+- Online registration: the visitor picks a membership and creates an account; the membership waits for payment at the reception.
 
-- 🏠 **Start page** with an intro photo, about us, services, the price list and this week's class schedule – all texts are editable by the admin in both languages
-- 📝 **Online registration** – choose a membership and create an account; the membership waits for payment at the reception
+### Members
+- **My profile:** profile photo, personal details, password change, a summary of the membership and the current weight.
+- **My membership:** days left with a progress bar, a reminder 3 days before expiry, history, and a personal QR code that can be saved as an image or printed as a membership card.
+- **Classes:** weekly calendar; booking and cancelling with one click. A class cannot be overbooked.
+- **My weight:** weight log with a line chart, the change since the start and the BMI with its category.
+- **My visits:** visits this month compared with last month, average duration and the full history.
 
-### 🙋 For members
+### Receptionists
+- **Dashboard:** active members, who is in the gym now, visits and revenue this month, a 14-day visits chart, today's classes and memberships that are about to expire.
+- **Members:** search by name, e-mail or ID, filters by membership status, adding and editing members. A member with payments can only be deactivated, not deleted.
+- **Memberships:** selling and extending (an extension starts the day after the current membership ends and is possible only in the last 7 days), confirming payments of online registrations, automatic expiry.
+- **Check-in desk:** find a member or scan their QR code and see in large colours whether they may enter; check-in, check-out, people currently in the gym and the visit history.
+- **Class schedule:** weekly calendar, a check that a room is not double-booked, the list of booked members, cancelling classes.
 
-- 👤 **My profile** – profile photo, personal details, password change, membership and weight summary
-- 🪪 **My membership** – days left with a progress bar, an expiry reminder 3 days before, history, and a **personal QR code** that can be saved as an image or printed as a membership card
-- 📅 **Classes** – weekly calendar, book and cancel with one click (capacity rules are enforced)
-- ⚖️ **My weight** – weight log with a line chart, change since the start and **BMI** with its category
-- 🚪 **My visits** – visits this month compared with last month, average duration and full history
+### Admins
+- **Statistics:** revenue by month, check-ins by hour of the day and memberships sold by type.
+- **Price list, class types and staff.** There is always at least one active admin left.
+- **Settings:** gym details, theme, start page language and texts, and one-click demo data.
 
-### 🧑‍💼 For receptionists
+### QR kiosk
+- Full-screen kiosk for a computer at the entrance, using any webcam.
+- The same QR code records the arrival and, at least two minutes later, the departure ("Goodbye, Maja! You were in the gym for 1 h 25 min.").
+- The same entry rules as at the reception desk: an active account, a valid membership and not already inside.
+- Works without a camera as well, with manual entry or a USB barcode scanner.
+- The same code is ignored for five seconds, so it is not read twice, and leaving the kiosk requires a staff password.
 
-- 📊 **Dashboard** – active members, who is in the gym now, visits and revenue this month, a 14-day visits chart, today's classes and memberships that are about to expire
-- 👥 **Members** – search by name, e-mail or ID, filters by membership status, add and edit members
-- 💳 **Memberships** – sell and extend (an extension starts the day after the current one ends), confirm payments of online registrations, automatic expiry
-- ✅ **Check-in desk** – find a member (or scan their QR code) and see in big colours whether they may enter; check-in, check-out, people in the gym, visit history
-- 🗓️ **Class schedule** – weekly calendar in the style of a booking calendar, overlapping-room checks, booked members list, cancelling classes
+### Signing in with a phone
+- The sign-in window shows a QR code with a one-time token that is valid for two minutes.
+- The phone opens a mobile sign-in page served by a small web server built into the app.
+- The first time, the user enters the e-mail and password and can choose to remember the phone. Next time the phone only asks "Sign in as Ana Novak?" with a Confirm button.
+- Only a SHA-256 hash of the phone token is stored, the cookie is HttpOnly, and a code stops working after five wrong passwords.
+- The server is built on `TcpListener`, so it needs no admin rights or extra setup. Windows only asks once to allow the app through the firewall.
 
-### 🛡️ For admins
+## Screenshots
 
-- 📈 **Statistics** – revenue by month, check-ins by hour of the day and memberships sold by type
-- 🧾 **Price list, class types and staff** (there is always at least one admin left)
-- ⚙️ **Settings** – gym details, theme, start page language and texts, and **one-click demo data**
-
-### 📷 QR kiosk
-
-- Full-screen kiosk for the computer at the entrance, using any webcam (AForge + ZXing)
-- The **same QR code** records the arrival and, later, the departure – *"Welcome, Maja!"* / *"Goodbye, Maja! You were in the gym for 1 h 25 min."*
-- The same entry rules as at the reception desk (valid membership, account active, not already inside)
-- Works without a camera too: manual entry or a USB barcode scanner
-- Protection against reading the same code twice, and exiting the kiosk requires a staff password
-
-### 📱 Sign in with your phone
-
-- The sign-in window shows a QR code with a one-time token that is valid for 2 minutes
-- The phone opens a mobile sign-in page served by a small web server built into the app
-- **First time:** e-mail and password, with *"Remember this phone"*. **Next time:** just *"Sign in as Ana Novak? – Confirm"*
-- Only a SHA-256 hash of the phone token is stored, the cookie is HttpOnly, and a code is blocked after 5 wrong passwords
-- Built on `TcpListener`, so it needs no admin rights or extra setup – Windows only asks once to allow it through the firewall
-
----
-
-## 📸 Screenshots
-
-> All people and data in these screenshots are generated demo data.
+All people and data in the screenshots are generated demo data.
 
 <table>
   <tr>
     <td align="center">
       <img src="screenshots/landing.png" width="400" />
       <br />
-      <sub><b>🏠 Start page for visitors</b></sub>
+      <sub><b>Start page for visitors</b></sub>
     </td>
     <td align="center">
       <img src="screenshots/landing-pricing.png" width="400" />
       <br />
-      <sub><b>💶 Price list from the database</b></sub>
+      <sub><b>Price list from the database</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <img src="screenshots/login.png" width="250" />
       <br />
-      <sub><b>🔐 Sign in</b></sub>
+      <sub><b>Sign in</b></sub>
     </td>
     <td align="center">
       <img src="screenshots/phone-login-qr.png" width="250" />
       <br />
-      <sub><b>📱 Sign in with your phone</b></sub>
+      <sub><b>Sign in with a phone</b></sub>
     </td>
   </tr>
 </table>
 
 <img src="screenshots/dashboard.png" width="100%" />
-<p align="center"><sub><b>Dashboard – key numbers, visits chart, today's classes and expiring memberships</b></sub></p>
+<p align="center"><sub><b>Dashboard: key numbers, visits chart, today's classes and expiring memberships</b></sub></p>
 
 <img src="screenshots/kiosk.png" width="100%" />
 <p align="center"><sub><b>QR kiosk at the entrance</b></sub></p>
 
 <img src="screenshots/check-in.png" width="100%" />
-<p align="center"><sub><b>Check-in desk – entry status, people in the gym and kiosk mode</b></sub></p>
+<p align="center"><sub><b>Check-in desk: entry status, people in the gym and kiosk mode</b></sub></p>
 
 <img src="screenshots/schedule.png" width="100%" />
 <p align="center"><sub><b>Weekly class schedule with bookings</b></sub></p>
 
 <img src="screenshots/members.png" width="100%" />
-<p align="center"><sub><b>Members with membership status</b></sub></p>
+<p align="center"><sub><b>Members with their membership status</b></sub></p>
 
 <img src="screenshots/memberships.png" width="100%" />
-<p align="center"><sub><b>Memberships – sales, extensions and payments</b></sub></p>
+<p align="center"><sub><b>Memberships: sales, extensions and payments</b></sub></p>
 
 <img src="screenshots/statistics.png" width="100%" />
 <p align="center"><sub><b>Statistics for the admin</b></sub></p>
@@ -123,161 +116,141 @@ The app has three roles – **admin**, **receptionist** and **member** – and t
     <td align="center">
       <img src="screenshots/member-profile.png" width="400" />
       <br />
-      <sub><b>👤 Member profile</b></sub>
+      <sub><b>Member profile</b></sub>
     </td>
     <td align="center">
       <img src="screenshots/member-membership-qr.png" width="400" />
       <br />
-      <sub><b>🪪 Membership and personal QR code</b></sub>
+      <sub><b>Membership and personal QR code</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <img src="screenshots/member-classes.png" width="400" />
       <br />
-      <sub><b>📅 Booking classes</b></sub>
+      <sub><b>Booking classes</b></sub>
     </td>
     <td align="center">
       <img src="screenshots/member-weight.png" width="400" />
       <br />
-      <sub><b>⚖️ Weight log with BMI</b></sub>
+      <sub><b>Weight log with BMI</b></sub>
     </td>
   </tr>
 </table>
 
 <img src="screenshots/settings.png" width="100%" />
-<p align="center"><sub><b>Settings – gym details, theme, start page texts and demo data</b></sub></p>
+<p align="center"><sub><b>Settings: gym details, theme, start page texts and demo data</b></sub></p>
 
 <img src="screenshots/dashboard-light.png" width="100%" />
 <p align="center"><sub><b>Light theme</b></sub></p>
 
----
-
-## 🛠️ Tech Stack
+## Tech stack
 
 | Technology | Purpose |
 |------------|---------|
-| **C#** | Programming language |
-| **.NET Framework 4.8** | Runtime |
-| **Windows Forms** | GUI framework (custom dark/light theme, every form editable in the Designer) |
-| **SQLite** (`System.Data.SQLite.Core`) | Local database |
-| **BCrypt.Net-Next** | Password hashing |
-| **QRCoder** | Generating QR codes |
-| **ZXing.Net** | Reading QR codes from the webcam |
-| **AForge.Video.DirectShow** | Webcam capture for the kiosk |
-| **DataVisualization Charts** | Charts on the dashboard, statistics and weight log |
-| **TcpListener** (built into .NET) | Small web server for signing in with a phone |
+| C# | Programming language |
+| .NET Framework 4.8 | Runtime |
+| Windows Forms | User interface (own dark and light theme, every form editable in the Designer) |
+| SQLite (`System.Data.SQLite.Core`) | Local database |
+| BCrypt.Net-Next | Password hashing |
+| QRCoder | Creating QR codes |
+| ZXing.Net | Reading QR codes from the webcam |
+| AForge.Video.DirectShow | Webcam capture for the kiosk |
+| DataVisualization Charts | Charts on the dashboard, in the statistics and in the weight log |
+| TcpListener (built into .NET) | Small web server for signing in with a phone |
 
-## 📁 Project Structure
+## Project structure
 
 ```
 GymManager/
-├── Obrazci/          # Forms and UserControls (every screen has a .Designer.cs)
-├── Baza/             # Database connection, schema and SQL queries
-│   └── PovezavaBaze.cs
-├── Modeli/           # Data models
-├── Kontrole/         # Custom controls – rounded card, buttons, weekly calendar
-├── Pomocniki/        # Helpers – theme, translations, session, permissions, rules,
-│                     #           QR codes, web server, phone sign-in, demo data
-├── Slike/            # Start page images (profile photos are stored here at runtime)
-└── screenshots/      # README screenshots
+├── Obrazci/          Forms and UserControls (every screen has its .Designer.cs)
+├── Baza/             Database connection, schema and SQL queries
+├── Modeli/           Data models
+├── Kontrole/         Custom controls: rounded card, buttons, weekly calendar
+├── Pomocniki/        Helpers: theme, translations, session, permissions, business rules,
+│                     QR codes, web server, phone sign-in, demo data
+├── Slike/            Start page images (profile photos are stored here at runtime)
+└── screenshots/      Screenshots for this README
 ```
 
-## 🗄️ Database Schema
+Business rules live in their own classes (for example `ClanarinePravila`, `PrijavaNaVadbo` and `Vstop`), so every form uses the same rules. The entry rule, for instance, is shared by the reception desk and the kiosk.
 
-The SQLite database (`gymmanager.db`) is created automatically next to the executable on first launch.
+## Database
 
-- `uporabniki` — Users (admins, receptionists and members) with roles, profile photo and personal QR code
-- `vrste_clanarin` — Membership types (price list)
-- `clanarine` — Memberships with status *awaiting payment / active / expired / cancelled*
-- `placila` — Payments
-- `vrste_vadb` — Class types (with colour and duration)
-- `termini_vadb` — Scheduled classes (trainer, room, capacity)
-- `prijave_vadbe` — Class bookings
-- `obiski` — Visits (check-in and check-out)
-- `teza_vnosi` — Members' weight log
-- `prijavni_zetoni` — One-time tokens for signing in with a phone
-- `naprave` — Remembered phones (only a hash of the token is stored)
-- `nastavitve` — Settings and the start page texts in both languages
+The SQLite database `gymmanager.db` is created automatically next to the executable on the first start.
 
-## 🚀 Getting Started
+| Table | Contents |
+|-------|----------|
+| `uporabniki` | Users (admins, receptionists and members) with role, password hash, profile photo and personal QR code |
+| `vrste_clanarin` | Membership types (price list) |
+| `clanarine` | Memberships: awaiting payment, active, expired or cancelled |
+| `placila` | Payments |
+| `vrste_vadb` | Class types with colour and duration |
+| `termini_vadb` | Scheduled classes: trainer, room, capacity |
+| `prijave_vadbe` | Class bookings |
+| `obiski` | Visits: check-in and check-out |
+| `teza_vnosi` | Members' weight log |
+| `prijavni_zetoni` | One-time tokens for signing in with a phone |
+| `naprave` | Remembered phones (only a hash of the token is stored) |
+| `nastavitve` | Settings and the start page texts in both languages |
 
-### Prerequisites
+All queries use parameters, foreign keys are enforced, and operations that change several tables at once (registration, selling a membership, booking a class, demo data) run in a transaction.
 
-- Visual Studio 2022 or newer (Community Edition is fine) with the *.NET desktop development* workload
+## Getting started
+
+### Requirements
+
+- Windows 10 or 11
+- Visual Studio 2022 or newer (the Community edition is enough) with the *.NET desktop development* workload
 - .NET Framework 4.8
-- Windows 10/11
 
-### Installation
+### Running from source
 
-1. **Clone the repository**
+1. Clone the repository:
    ```bash
    git clone https://github.com/kevinm124/GymManager.git
    ```
-
-2. **Open the solution**
-   - Open `GymManager.sln` in Visual Studio
-
-3. **Build and run**
-   - Press `F5` – NuGet packages are restored automatically
+2. Open `GymManager.sln` in Visual Studio.
+3. Press `F5`. NuGet packages are restored automatically.
 
 ### Running on another computer
 
-No installation is needed: copy the whole `bin\Debug` (or `bin\Release`) folder – including the `x64` and `x86` folders and the `Slike` folder – to a location you can write to (for example *Documents*, not *Program Files*) and run `GymManager.exe`.
+No installation is needed. Copy the whole `bin\Debug` (or `bin\Release`) folder, including the `x64`, `x86` and `Slike` folders, to a location you can write to (for example *Documents*, not *Program Files*) and run `GymManager.exe`.
 
-### Default Login
+### Default accounts
 
 | Role | E-mail | Password |
-|---|---|---|
+|------|--------|----------|
 | Admin | `admin@gym.si` | `admin123` |
 | Receptionist | `recepcija@gym.si` | `recepcija123` |
 | Member | `clan@gym.si` | `clan123` |
 
-**Demo data:** in *Settings → Demo data* the app adds 26 members with six months of memberships and payments, around 400 visits, two weeks of classes with bookings and a weight log for the test member. All demo members use the password `demo123` (for example `luka.kovac@demo.si`).
+**Demo data:** *Settings → Demo data* adds 26 members with six months of memberships and payments, around 400 visits, two weeks of classes with bookings and a weight log for the test member. All demo members use the password `demo123` (for example `luka.kovac@demo.si`).
 
 ### Signing in with a phone
 
-- The phone and the computer must be on the **same network** – for a presentation, a mobile hotspot works best (school Wi-Fi often blocks connections between devices)
-- The first time, Windows asks whether to allow the app through the firewall – allow it for **private and public** networks
-- The connection is plain HTTP because it stays inside the local network; a real product would use HTTPS and a cloud server
+- The phone and the computer must be on the same network. For a presentation, a mobile hotspot works best, because school and public Wi-Fi networks often block connections between devices.
+- The first time, Windows asks whether to allow the app through the firewall. Allow it for private and public networks.
+- The connection is plain HTTP because it stays inside the local network. A real product would use HTTPS and a server in the cloud.
 
-## 🎓 Learning Outcomes
+## License
 
-Through this project, I gained hands-on experience with:
+This project is licensed under the MIT License. See the [LICENSE](LICENSE.txt) file for details.
 
-- Object-oriented programming in C# and event-driven Windows Forms development
-- Designing a relational SQLite database, SQL queries with `JOIN`, `GROUP BY` and aggregate functions
-- Transactions for operations that must succeed or fail as a whole (registration, class booking, demo data)
-- Business rules – membership extensions, class capacity, entry rules
-- Password security with BCrypt and secure random tokens
-- Generating and reading QR codes and working with a webcam
-- Networking basics – writing a minimal HTTP server with `TcpListener`, cookies and the local network
-- Threads and safely updating the UI from a background thread
-- Charts, custom-drawn controls, theming and multi-language support
-- Working with AI tools for development assistance
-
-## 📝 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE.txt) file for details.
-
-## 👤 Author
+## Author
 
 **Kevin Markoja**
 
 - School: Ekonomska šola Murska Sobota, Višja strokovna šola
-- Program: Informatika in računalništvo
+- Programme: Informatika in računalništvo
 - Course: Programming 2
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- **Claude AI** — For assistance with the more advanced features (QR kiosk, phone sign-in, charts)
-- **System.Data.SQLite** — For the database engine
-- **BCrypt.Net-Next** — For password hashing
-- **QRCoder** and **ZXing.Net** — For creating and reading QR codes
-- **AForge.NET** — For webcam capture
+- **Claude AI** for help with the more advanced parts (QR kiosk, phone sign-in, charts)
+- **System.Data.SQLite** for the database engine
+- **BCrypt.Net-Next** for password hashing
+- **QRCoder** and **ZXing.Net** for creating and reading QR codes
+- **AForge.NET** for webcam capture
 
-> Code identifiers are in Slovenian, as required by the school project.
-
----
-
-⭐ If you found this project helpful or interesting, consider giving it a star!
+Code identifiers are in Slovenian, as required by the school project.
