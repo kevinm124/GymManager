@@ -247,7 +247,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE.txt) f
 
 ## Acknowledgments
 
-- **Claude AI** for help with the more advanced parts (QR kiosk, phone sign-in, charts)
+- **Claude Code** for assistance with the more advanced features (QR kiosk, phone sign-in, charts)
 - **System.Data.SQLite** for the database engine
 - **BCrypt.Net-Next** for password hashing
 - **QRCoder** and **ZXing.Net** for creating and reading QR codes
